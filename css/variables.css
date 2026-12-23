@@ -118,7 +118,7 @@
 
 /* Arabic: its own heading font, larger text, open lines, no letter spacing and no capitals */
 :root:lang(ar) {
-  --dn-font-display: "El Messiri", "Tenor Sans", "Almarai", sans-serif;
+  --dn-font-display: "El Messiri", "Almarai", sans-serif;
   --dn-size-title: clamp(2.75rem, 1.7rem + 3.7vw, 6rem);
   --dn-size-name: clamp(2.5rem, 1.6rem + 3.5vw, 5rem);
   --dn-size-list: clamp(1.375rem, 1rem + 1vw, 2.125rem);
