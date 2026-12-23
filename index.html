@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dine by the water: nine restaurants in Dubai</title>
+  <meta name="description" content="Choose from nine restaurants on the Dubai waterfront and book a table.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="ar" href="ar/index.html">
+  <link rel="icon" href="data:,">
+  <link rel="preload" as="image" type="image/webp" href="img/city-t.webp" media="(max-width: 56.24em) and (orientation: portrait)" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="fonts/almarai-400-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/tenor-sans-400-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="dn-skip" href="#main">Skip to content</a>
+  <header class="dn-header">
+    <a class="dn-logo" href="index.html" data-dn-keep>Your logo</a>
+    <nav class="dn-nav" aria-label="Main">
+      <a class="dn-nav__link" href="index.html" aria-current="page" data-dn-keep>Dining</a>
+      <a class="dn-nav__link" href="#offers" data-dn-later>Offers</a>
+      <a class="dn-nav__link" href="#contact" data-dn-later>Contact us</a>
+    </nav>
+    <div class="dn-lang" dir="ltr" role="group" aria-label="Language"><span class="dn-lang__item" aria-current="true"><span aria-hidden="true" lang="en">EN</span><span class="dn-sr" lang="en">English</span></span><a class="dn-lang__item" href="ar/index.html" hreflang="ar" data-dn-lang data-dn-keep="all"><span aria-hidden="true" lang="ar">عربي</span><span class="dn-sr" lang="ar">العربية</span></a></div>
+  </header>
+
+  <main id="main">
+    <h1 class="dn-sr">Dine by the water</h1>
+    <section class="dn-stage" data-dn-stage>
+      <div class="dn-photos" data-dn-photos aria-hidden="true">
+        <picture class="dn-photo is-first">
+          <source media="(max-width: 56.24em) and (orientation: portrait)" srcset="img/city-t.webp">
+          <img src="img/city.webp" srcset="img/city-m.webp 1440w, img/city.webp 2400w" sizes="100vw" width="2400" height="1400" alt="" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="dn-shade" aria-hidden="true"></div>
+
+      <div class="dn-welcome" data-dn-welcome>
+        <p class="dn-welcome__title" aria-hidden="true">Dine by the water</p>
+        <p class="dn-welcome__text">Nine restaurants on the Dubai waterfront</p>
+      </div>
+
+      <div class="dn-scene" data-dn-scene aria-live="polite" hidden>
+        <h2 class="dn-scene__name" data-dn-name></h2>
+        <p class="dn-scene__line" data-dn-line></p>
+        <p class="dn-scene__facts"><span data-dn-food></span><span data-dn-hours></span><a class="dn-scene__link" href="#restaurants" data-dn-details data-dn-keep>See the restaurant</a></p>
+      </div>
+
+      <div class="dn-strip" role="group" aria-label="Restaurants" data-dn-strip>
+        <button class="dn-strip__item" type="button" aria-pressed="true" data-dn-go="-1">All nine</button>
+        <button class="dn-strip__item" type="button" aria-pressed="false" data-dn-go="0">Velmara</button>
+        <button class="dn-strip__item" type="button" aria-pressed="false" data-dn-go="1">Maison Orlenne</button>
+        <button class="dn-strip__item" type="button" aria-pressed="false" data-dn-go="2">Ilvarne</button>
+        <button class="dn-strip__item" type="button" aria-pressed="false" data-dn-go="3">Tsukihane</button>
+        <button class="dn-strip__item" type="button" aria-pressed="false" data-dn-go="4">Cinderhall</button>
+        <button class="dn-strip__item" type="button" aria-pressed="false" data-dn-go="5">Dar Loulwan</button>
+        <button class="dn-strip__item" type="button" aria-pressed="false" data-dn-go="6">Olmeraie</button>
+        <button class="dn-strip__item" type="button" aria-pressed="false" data-dn-go="7">Brasserie Tessier</button>
+        <button class="dn-strip__item" type="button" aria-pressed="false" data-dn-go="8">The Halden Room</button>
+      </div>
+
+      <div class="dn-booking" id="book" data-dn-booking>
+        <form class="dn-booking__form" novalidate aria-label="Book a table" data-dn-need-restaurant="Choose a restaurant first" data-dn-need-date="Choose today or a later date">
+          <div class="dn-field dn-field--restaurant">
+            <label class="dn-field__label" id="dn-r" for="dn-restaurant">Restaurant</label>
+            <select class="dn-field__input" id="dn-restaurant" data-dn-restaurant>
+              <option value="">Choose a restaurant</option>
+              <option value="0">Velmara</option>
+              <option value="1">Maison Orlenne</option>
+              <option value="2">Ilvarne</option>
+              <option value="3">Tsukihane</option>
+              <option value="4">Cinderhall</option>
+              <option value="5">Dar Loulwan</option>
+              <option value="6">Olmeraie</option>
+              <option value="7">Brasserie Tessier</option>
+              <option value="8">The Halden Room</option>
+            </select>
+            <button class="dn-field__input dn-pick" type="button" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-controls="dn-list" aria-labelledby="dn-r dn-pick" id="dn-pick" data-dn-pick hidden>Choose a restaurant</button>
+            <ul class="dn-list" id="dn-list" role="listbox" aria-labelledby="dn-r" data-dn-list hidden>
+              <li class="dn-list__item" id="dn-o0" role="option" aria-selected="false" data-dn-option="0"><span class="dn-list__name">Velmara</span><span class="dn-list__food">Seafood</span></li>
+              <li class="dn-list__item" id="dn-o1" role="option" aria-selected="false" data-dn-option="1"><span class="dn-list__name">Maison Orlenne</span><span class="dn-list__food">French</span></li>
+              <li class="dn-list__item" id="dn-o2" role="option" aria-selected="false" data-dn-option="2"><span class="dn-list__name">Ilvarne</span><span class="dn-list__food">Modern European</span></li>
+              <li class="dn-list__item" id="dn-o3" role="option" aria-selected="false" data-dn-option="3"><span class="dn-list__name">Tsukihane</span><span class="dn-list__food">Japanese</span></li>
+              <li class="dn-list__item" id="dn-o4" role="option" aria-selected="false" data-dn-option="4"><span class="dn-list__name">Cinderhall</span><span class="dn-list__food">Wood-fire grill</span></li>
+              <li class="dn-list__item" id="dn-o5" role="option" aria-selected="false" data-dn-option="5"><span class="dn-list__name">Dar Loulwan</span><span class="dn-list__food">Levantine</span></li>
+              <li class="dn-list__item" id="dn-o6" role="option" aria-selected="false" data-dn-option="6"><span class="dn-list__name">Olmeraie</span><span class="dn-list__food">Mediterranean</span></li>
+              <li class="dn-list__item" id="dn-o7" role="option" aria-selected="false" data-dn-option="7"><span class="dn-list__name">Brasserie Tessier</span><span class="dn-list__food">All-day dining</span></li>
+              <li class="dn-list__item" id="dn-o8" role="option" aria-selected="false" data-dn-option="8"><span class="dn-list__name">The Halden Room</span><span class="dn-list__food">Lounge and light plates</span></li>
+            </ul>
+          </div>
+          <div class="dn-field dn-field--date">
+            <label class="dn-field__label" for="dn-date">Date</label>
+            <span class="dn-field__shown" data-dn-shown aria-hidden="true">Today</span>
+            <input class="dn-field__input" id="dn-date" type="date" data-dn-date>
+          </div>
+          <div class="dn-field">
+            <label class="dn-field__label" for="dn-time">Time</label>
+            <select class="dn-field__input" id="dn-time"><option value="">Any time</option><option>06:00</option><option>06:30</option><option>07:00</option><option>07:30</option><option>08:00</option><option>08:30</option><option>09:00</option><option>09:30</option><option>10:00</option><option>10:30</option><option>11:00</option><option>11:30</option><option>12:00</option><option>12:30</option><option>13:00</option><option>13:30</option><option>14:00</option><option>14:30</option><option>15:00</option><option>15:30</option><option>16:00</option><option>16:30</option><option>17:00</option><option>17:30</option><option>18:00</option><option>18:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option><option>21:30</option><option>22:00</option><option>22:30</option><option>23:00</option><option>23:30</option></select>
+          </div>
+          <div class="dn-field dn-field--guests">
+            <label class="dn-field__label" for="dn-guests">Guests</label>
+            <select class="dn-field__input" id="dn-guests" data-dn-guests><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="many">9 or more</option></select>
+          </div>
+          <button class="dn-button dn-booking__go" type="submit">Book a table</button>
+          <p class="dn-booking__error" role="alert" id="dn-error" data-dn-error></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="dn-season" aria-labelledby="dn-season-title">
+      <picture class="dn-season__photo">
+        <source media="(max-width: 47.99em)" srcset="img/season-t.webp" width="1000" height="1500">
+        <img src="img/season.webp" srcset="img/season-m.webp 1440w, img/season.webp 2400w" sizes="100vw" width="2400" height="1200" alt="" loading="lazy" decoding="async">
+      </picture>
+      <div class="dn-season__words">
+        <h2 class="dn-title" id="dn-season-title">Winter under the lanterns</h2>
+        <p class="dn-season__text">Four courses by the sea, cooked over coals while the light goes.</p>
+        <p class="dn-season__facts"><span>Fridays and Saturdays, until 28 February</span><span>AED 000 for each guest</span></p>
+        <a class="dn-button dn-button--light" href="#offers" data-dn-later>See the offer</a>
+      </div>
+    </section>
+
+    <section class="dn-outlets" id="restaurants" aria-labelledby="dn-outlets-title">
+      <div class="dn-outlets__head">
+        <h2 class="dn-title" id="dn-outlets-title">Nine restaurants</h2>
+        <p class="dn-lead">Choose by the view, the food or the hour.</p>
+      </div>
+      <ul class="dn-tiles">
+        <li class="dn-tile dn-tile--1">
+          <picture class="dn-tile__photo"><img src="img/sea-w.webp" srcset="img/sea-ws.webp 780w, img/sea-w.webp 1440w" sizes="(max-width: 47.99em) 100vw, 67vw" width="1440" height="960" alt="" loading="lazy" decoding="async"></picture>
+          <div class="dn-tile__words">
+            <h3 class="dn-tile__name"><a href="velmara.html" data-dn-keep>Velmara</a></h3>
+            <p class="dn-tile__facts"><span>Seafood</span><span>18:00 to 00:00</span></p>
+            <p class="dn-tile__links"><a href="files/velmara-food-menu.pdf" target="_blank" rel="noopener">Menu<span class="dn-sr"> Velmara, menu, PDF, opens in a new tab</span></a><a href="#book" data-dn-book="0">Book<span class="dn-sr"> at Velmara</span></a></p>
+          </div>
+        </li>
+        <li class="dn-tile dn-tile--2">
+          <picture class="dn-tile__photo"><img src="img/grand-p.webp" srcset="img/grand-ps.webp 480w, img/grand-p.webp 960w" sizes="(max-width: 47.99em) 50vw, 34vw" width="960" height="1200" alt="" loading="lazy" decoding="async"></picture>
+          <div class="dn-tile__words">
+            <h3 class="dn-tile__name"><a href="#restaurants" data-dn-later>Maison Orlenne</a></h3>
+            <p class="dn-tile__facts"><span>French</span><span>19:00 to 23:30</span></p>
+            <p class="dn-tile__links"><a href="files/sample-menu.pdf" target="_blank" rel="noopener">Menu<span class="dn-sr"> Maison Orlenne, menu, PDF, opens in a new tab</span></a><a href="#book" data-dn-book="1">Book<span class="dn-sr"> at Maison Orlenne</span></a></p>
+          </div>
+        </li>
+        <li class="dn-tile dn-tile--3">
+          <picture class="dn-tile__photo"><img src="img/gold-p.webp" srcset="img/gold-ps.webp 480w, img/gold-p.webp 960w" sizes="(max-width: 47.99em) 50vw, 34vw" width="960" height="1200" alt="" loading="lazy" decoding="async"></picture>
+          <div class="dn-tile__words">
+            <h3 class="dn-tile__name"><a href="#restaurants" data-dn-later>Ilvarne</a></h3>
+            <p class="dn-tile__facts"><span>Modern European</span><span>19:00 to 23:00</span></p>
+            <p class="dn-tile__links"><a href="files/sample-menu.pdf" target="_blank" rel="noopener">Menu<span class="dn-sr"> Ilvarne, menu, PDF, opens in a new tab</span></a><a href="#book" data-dn-book="2">Book<span class="dn-sr"> at Ilvarne</span></a></p>
+          </div>
+        </li>
+        <li class="dn-tile dn-tile--4">
+          <picture class="dn-tile__photo"><source media="(max-width: 47.99em)" srcset="img/counter-ws.webp 780w, img/counter-w.webp 1440w" sizes="100vw"><img src="img/counter-p.webp" srcset="img/counter-ps.webp 480w, img/counter-p.webp 960w" sizes="(max-width: 47.99em) 100vw, 34vw" width="960" height="1200" alt="" loading="lazy" decoding="async"></picture>
+          <div class="dn-tile__words">
+            <h3 class="dn-tile__name"><a href="#restaurants" data-dn-later>Tsukihane</a></h3>
+            <p class="dn-tile__facts"><span>Japanese</span><span>18:30 to 23:30</span></p>
+            <p class="dn-tile__links"><a href="files/sample-menu.pdf" target="_blank" rel="noopener">Menu<span class="dn-sr"> Tsukihane, menu, PDF, opens in a new tab</span></a><a href="#book" data-dn-book="3">Book<span class="dn-sr"> at Tsukihane</span></a></p>
+          </div>
+        </li>
+        <li class="dn-tile dn-tile--5">
+          <picture class="dn-tile__photo"><img src="img/fire-p.webp" srcset="img/fire-ps.webp 480w, img/fire-p.webp 960w" sizes="(max-width: 47.99em) 50vw, 34vw" width="960" height="1200" alt="" loading="lazy" decoding="async"></picture>
+          <div class="dn-tile__words">
+            <h3 class="dn-tile__name"><a href="#restaurants" data-dn-later>Cinderhall</a></h3>
+            <p class="dn-tile__facts"><span>Wood-fire grill</span><span>18:00 to 00:00</span></p>
+            <p class="dn-tile__links"><a href="files/sample-menu.pdf" target="_blank" rel="noopener">Menu<span class="dn-sr"> Cinderhall, menu, PDF, opens in a new tab</span></a><a href="#book" data-dn-book="4">Book<span class="dn-sr"> at Cinderhall</span></a></p>
+          </div>
+        </li>
+        <li class="dn-tile dn-tile--6">
+          <picture class="dn-tile__photo"><img src="img/levant-p.webp" srcset="img/levant-ps.webp 480w, img/levant-p.webp 960w" sizes="(max-width: 47.99em) 50vw, 34vw" width="960" height="1200" alt="" loading="lazy" decoding="async"></picture>
+          <div class="dn-tile__words">
+            <h3 class="dn-tile__name"><a href="#restaurants" data-dn-later>Dar Loulwan</a></h3>
+            <p class="dn-tile__facts"><span>Levantine</span><span>12:30 to 00:00</span></p>
+            <p class="dn-tile__links"><a href="files/sample-menu.pdf" target="_blank" rel="noopener">Menu<span class="dn-sr"> Dar Loulwan, menu, PDF, opens in a new tab</span></a><a href="#book" data-dn-book="5">Book<span class="dn-sr"> at Dar Loulwan</span></a></p>
+          </div>
+        </li>
+        <li class="dn-tile dn-tile--7">
+          <picture class="dn-tile__photo"><img src="img/garden-w.webp" srcset="img/garden-ws.webp 780w, img/garden-w.webp 1440w" sizes="(max-width: 47.99em) 100vw, 67vw" width="1440" height="960" alt="" loading="lazy" decoding="async"></picture>
+          <div class="dn-tile__words">
+            <h3 class="dn-tile__name"><a href="#restaurants" data-dn-later>Olmeraie</a></h3>
+            <p class="dn-tile__facts"><span>Mediterranean</span><span>17:00 to 23:30</span></p>
+            <p class="dn-tile__links"><a href="files/sample-menu.pdf" target="_blank" rel="noopener">Menu<span class="dn-sr"> Olmeraie, menu, PDF, opens in a new tab</span></a><a href="#book" data-dn-book="6">Book<span class="dn-sr"> at Olmeraie</span></a></p>
+          </div>
+        </li>
+        <li class="dn-tile dn-tile--8">
+          <picture class="dn-tile__photo"><source media="(max-width: 47.99em)" srcset="img/brasserie-ps.webp 480w, img/brasserie-p.webp 960w" sizes="50vw"><img src="img/brasserie-w.webp" srcset="img/brasserie-ws.webp 780w, img/brasserie-w.webp 1440w" sizes="(max-width: 47.99em) 50vw, 50vw" width="1440" height="960" alt="" loading="lazy" decoding="async"></picture>
+          <div class="dn-tile__words">
+            <h3 class="dn-tile__name"><a href="#restaurants" data-dn-later>Brasserie Tessier</a></h3>
+            <p class="dn-tile__facts"><span>All-day dining</span><span>07:00 to 23:00</span></p>
+            <p class="dn-tile__links"><a href="files/sample-menu.pdf" target="_blank" rel="noopener">Menu<span class="dn-sr"> Brasserie Tessier, menu, PDF, opens in a new tab</span></a><a href="#book" data-dn-book="7">Book<span class="dn-sr"> at Brasserie Tessier</span></a></p>
+          </div>
+        </li>
+        <li class="dn-tile dn-tile--9">
+          <picture class="dn-tile__photo"><source media="(max-width: 47.99em)" srcset="img/lounge-ps.webp 480w, img/lounge-p.webp 960w" sizes="50vw"><img src="img/lounge-w.webp" srcset="img/lounge-ws.webp 780w, img/lounge-w.webp 1440w" sizes="(max-width: 47.99em) 50vw, 50vw" width="1440" height="960" alt="" loading="lazy" decoding="async"></picture>
+          <div class="dn-tile__words">
+            <h3 class="dn-tile__name"><a href="#restaurants" data-dn-later>The Halden Room</a></h3>
+            <p class="dn-tile__facts"><span>Lounge and light plates</span><span>17:00 to 01:00</span></p>
+            <p class="dn-tile__links"><a href="files/sample-menu.pdf" target="_blank" rel="noopener">Menu<span class="dn-sr"> The Halden Room, menu, PDF, opens in a new tab</span></a><a href="#book" data-dn-book="8">Book<span class="dn-sr"> at The Halden Room</span></a></p>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="dn-foot">
+    <div class="dn-foot__top">
+      <p class="dn-foot__line">See you at the table</p>
+      <a class="dn-button" href="#book" data-dn-open>Book a table</a>
+    </div>
+    <div class="dn-foot__cols">
+      <nav class="dn-foot__outlets" aria-labelledby="dn-foot-r">
+        <h2 class="dn-foot__title" id="dn-foot-r">Restaurants</h2>
+        <ul><li><a href="velmara.html" data-dn-keep>Velmara</a></li><li><a href="#restaurants" data-dn-later>Maison Orlenne</a></li><li><a href="#restaurants" data-dn-later>Ilvarne</a></li><li><a href="#restaurants" data-dn-later>Tsukihane</a></li><li><a href="#restaurants" data-dn-later>Cinderhall</a></li><li><a href="#restaurants" data-dn-later>Dar Loulwan</a></li><li><a href="#restaurants" data-dn-later>Olmeraie</a></li><li><a href="#restaurants" data-dn-later>Brasserie Tessier</a></li><li><a href="#restaurants" data-dn-later>The Halden Room</a></li></ul>
+      </nav>
+      <nav aria-labelledby="dn-foot-p">
+        <h2 class="dn-foot__title" id="dn-foot-p">More</h2>
+        <ul><li><a href="index.html" data-dn-keep>Dining</a></li><li><a href="#offers" data-dn-later>Offers</a></li><li><a href="#contact" data-dn-later>Contact us</a></li></ul>
+      </nav>
+      <div>
+        <h2 class="dn-foot__title">Find us</h2>
+        <ul><li>12 Sample Street, Dubai</li><li><a href="tel:+97140000000" dir="ltr">+971 4 000 0000</a></li><li><a href="mailto:hello@example.com" dir="ltr">hello@example.com</a></li></ul>
+      </div>
+    </div>
+    <div class="dn-foot__end"><p class="dn-foot__logo">Your logo</p><p>Sample photos, names and text, to be replaced with your own</p></div>
+  </footer>
+
+  <nav class="dn-tabs" aria-label="Phone menu">
+    <a class="dn-tabs__link" href="index.html" aria-current="page" data-dn-keep>Dining</a>
+    <a class="dn-tabs__link" href="#offers" data-dn-later>Offers</a>
+    <a class="dn-tabs__link" href="#contact" data-dn-later>Contact</a>
+    <a class="dn-button dn-tabs__book" href="#book" data-dn-open>Book a table</a>
+  </nav>
+
+  <dialog class="dn-panel" aria-labelledby="dn-panel-title" data-dn-panel>
+    <div class="dn-panel__head">
+      <h2 class="dn-panel__title" id="dn-panel-title">Book a table</h2>
+      <button class="dn-panel__close" type="button" data-dn-close>Close</button>
+    </div>
+  </dialog>
+  <p class="dn-toast" role="status" data-dn-toast data-book="This is a preview. The booking link is added once your booking platform is known." data-later="This is a preview. This page is built next."></p>
+  <script type="application/json" id="dn-data">{"fixed":-1,"list":[{"id":"sea","name":"Velmara","food":"Seafood","line":"Candlelit tables on the deck, a few steps above the sea.","hours":"18:00 to 00:00","url":"velmara.html"},{"id":"grand","name":"Maison Orlenne","food":"French","line":"White linen, silver candlesticks and the long way through dinner.","hours":"19:00 to 23:30","url":""},{"id":"gold","name":"Ilvarne","food":"Modern European","line":"Seven courses in a small room lined with gold.","hours":"19:00 to 23:00","url":""},{"id":"counter","name":"Tsukihane","food":"Japanese","line":"Ten seats at the counter, and the chef on the other side.","hours":"18:30 to 23:30","url":""},{"id":"fire","name":"Cinderhall","food":"Wood-fire grill","line":"Prime cuts over oak embers, carved at the table.","hours":"18:00 to 00:00","url":""},{"id":"levant","name":"Dar Loulwan","food":"Levantine","line":"Charcoal, warm bread and a table made for sharing.","hours":"12:30 to 00:00","url":""},{"id":"garden","name":"Olmeraie","food":"Mediterranean","line":"Dinner under the old tree, with lanterns in its branches.","hours":"17:00 to 23:30","url":""},{"id":"brasserie","name":"Brasserie Tessier","food":"All-day dining","line":"Morning light, long lunches and an unhurried supper.","hours":"07:00 to 23:00","url":""},{"id":"lounge","name":"The Halden Room","food":"Lounge and light plates","line":"Leather, firelight and one more hour together.","hours":"17:00 to 01:00","url":""}],"all":{"h":"Dine by the water","s":"Nine restaurants on the Dubai waterfront"},"today":"Today","choose":"Choose a restaurant","img":"img/"}</script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+Fonts in this folder (self-hosted, no outside requests)
+Tenor Sans, Latin headings. SIL Open Font License 1.1, see OFL-TenorSans.txt. Source: fonts.google.com/specimen/Tenor+Sans
+El Messiri, Arabic headings. SIL Open Font License 1.1, see OFL-ElMessiri.txt. Source: fonts.google.com/specimen/El+Messiri
+Almarai, body text in Latin and Arabic. SIL Open Font License 1.1, see OFL-Almarai.txt. Source: fonts.google.com/specimen/Almarai
