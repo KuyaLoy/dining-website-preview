@@ -138,14 +138,42 @@
     n.addEventListener('pointerup', function (e) { if (down !== null && Math.abs(e.clientX - down) < 10) go(); down = null; });
   });
   var from = null;
-  stage.addEventListener('pointerdown', function (e) { from = hold || e.pointerType === 'mouse' || e.target.closest('.dn-strip, .dn-booking') ? null : e; });
-  stage.addEventListener('pointerup', function (e) {
+  stage.addEventListener('pointerdown', function (e) { from = hold || (e.pointerType === 'mouse' && (wide.matches || e.button)) || e.target.closest('.dn-strip, .dn-booking') ? null : e; });
+  stage.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') swiped(e); });
+  window.addEventListener('pointerup', function (e) { if (e.pointerType === 'mouse') swiped(e); }); /* a mouse may be let go outside the photo */
+  stage.addEventListener('dragstart', function (e) { if (from) e.preventDefault(); });
+  if (!hold) stage.classList.add('is-swipe');
+  function swiped(e) {
     if (!from) return;
     var dx = e.clientX - from.clientX, dy = e.clientY - from.clientY; from = null;
+    if (e.pointerType === 'mouse' && Math.abs(dx) + Math.abs(dy) > 6) noClick();
     if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
     var next = chosen + ((dx < 0) !== rtl ? 1 : -1);
     if (next >= -1 && next < data.list.length) choose(next, dx < 0 ? '85%' : '15%');
-  });
+  }
+  /* A narrow window with a mouse: the strip and the gallery can be dragged sideways. A finger already does this by itself. */
+  function noClick() {
+    var stop = function (e) { e.preventDefault(); e.stopPropagation(); };
+    window.addEventListener('click', stop, true); window.setTimeout(function () { window.removeEventListener('click', stop, true); }, 50);
+  }
+  function drag(el, done) {
+    var on = false, moving = false, x = 0, start = 0;
+    el.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' || e.button || wide.matches) return; on = true; moving = false; x = e.clientX; start = el.scrollLeft; });
+    window.addEventListener('pointermove', function (e) {
+      if (!on || e.pointerType !== 'mouse') return;
+      if (!moving && Math.abs(e.clientX - x) < 7) return;
+      if (!moving) { moving = true; el.classList.add('is-dragging'); }
+      el.scrollLeft = start - (e.clientX - x);
+    });
+    var end = function (e) {
+      if (!on || e.pointerType !== 'mouse') return;
+      on = false; if (!moving) return;
+      noClick(); if (done) done(e.clientX - x); else el.classList.remove('is-dragging');
+    };
+    window.addEventListener('pointerup', end); window.addEventListener('pointercancel', end);
+    el.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  }
+  if ($('[data-dn-strip]')) drag($('[data-dn-strip]'));
 
   /* 4. Booking: a shortcut to the restaurant's own booking page. Nothing is sent or stored. */
   var group; /* set on the contact page */
@@ -254,6 +282,15 @@
     var turn = function (i) { if (i >= 0 && i < items.length) track.scrollBy({ left: gap(i), behavior: still.matches ? 'auto' : 'smooth' }); };
     back.addEventListener('click', function () { turn(at - 1); });
     next.addEventListener('click', function () { turn(at + 1); });
+    /* let go: on to the photo in the direction of the drag; the snapping waits until it is there */
+    var first = 0, rest;
+    track.addEventListener('pointerdown', function () { mark(); first = at; });
+    drag(track, function (d) {
+      var to = Math.abs(d) < 45 ? first : first + ((d < 0) !== rtl ? 1 : -1);
+      mark(); if (Math.abs(at - first) > 1) to = at;
+      turn(Math.max(0, Math.min(items.length - 1, to)));
+      window.clearTimeout(rest); rest = window.setTimeout(function () { track.classList.remove('is-dragging'); }, still.matches ? 0 : 700);
+    });
     track.addEventListener('scroll', function () { window.requestAnimationFrame(mark); }, { passive: true });
     $('[data-dn-move]').hidden = false; mark();
   }

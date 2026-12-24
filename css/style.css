@@ -360,6 +360,13 @@ textarea.dn-ask__input { min-height: 9rem; resize: vertical; }
   @keyframes dn-drift { from { transform: scale(1.14) translateY(-3%); } to { transform: scale(1.02) translateY(2%); } }
 }
 
+/* A mouse in a narrow window drags the photo, the strip and the gallery */
+@media (max-width: 56.24em) and (pointer: fine) {
+  .dn-stage.is-swipe, .dn-strip, .dn-gallery__track { cursor: grab; -webkit-user-select: none; user-select: none; }
+  .dn-stage.is-swipe:active, .dn-strip:active, .dn-strip.is-dragging .dn-strip__item, .dn-gallery__track:active { cursor: grabbing; }
+}
+.dn-gallery__track.is-dragging { scroll-snap-type: none; }
+
 /* Mouse only: polish. Nothing is hidden without it. */
 @media (hover: hover) {
   .dn-button:hover { background: var(--dn-book-hover); }
