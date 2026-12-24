@@ -1,5 +1,5 @@
 /* 1. photos that melt into each other 2. the restaurant list 3. swipe and names on the phone 4. booking bar and sheet 5. preview notes
-   6. booking bar under the menu 7. date, time and guests stay chosen on the next page 8. gallery.
+   6. booking bar under the menu 7. date, time and guests stay chosen on the next page 8. gallery 9. contact form.
    Without JavaScript the page shows the city photo and a plain booking form. */
 (function () {
   var root = document.documentElement, $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
@@ -8,8 +8,10 @@
   var stage = $('[data-dn-stage]'), photos = $('[data-dn-photos]'), welcome = $('[data-dn-welcome]'), scene = $('[data-dn-scene]');
   var tall = window.matchMedia('(max-width: 56.24em) and (orientation: portrait)'), wide = window.matchMedia('(min-width: 56.25em)'), still = window.matchMedia('(prefers-reduced-motion: reduce)');
   var select = $('[data-dn-restaurant]'), pick = $('[data-dn-pick]'), list = $('[data-dn-list]'), options = $$('[data-dn-option]'), names = $$('[data-dn-go]');
-  var fixed = data.fixed; /* on an outlet page: its own place in the list. The photo stays, only the booking follows the choice. */
-  var shown = fixed, chosen = fixed, ticket = 0, cache = {};
+  var fixed = data.fixed; /* on an outlet page: its own place in the list */
+  var hold = data.hold; /* every page but the main one: the photo stays, only the booking follows the choice */
+  var shown = fixed, chosen = fixed, ticket = 0, cache = {}, way = 1;
+  var time = $('#dn-time'), guests = $('[data-dn-guests]'), asked = new URLSearchParams(window.location.search);
 
   /* 1. Photos */
   function load(i) {
@@ -24,22 +26,29 @@
     return cache[key];
   }
   function show(i, x) {
-    if (i === shown || fixed >= 0) return;
-    shown = i;
-    var mine = ++ticket, r = data.list[i];
-    stage.classList.toggle('is-scene', i >= 0);
-    welcome.hidden = i >= 0; scene.hidden = true;
-    if (r) {
-      $('[data-dn-name]').textContent = r.name; $('[data-dn-line]').textContent = r.line;
-      $('[data-dn-food]').textContent = r.food; $('[data-dn-hours]').textContent = r.hours;
-      var more = $('[data-dn-details]'); more.href = r.url || '#restaurants'; more.toggleAttribute('data-dn-later', !r.url);
+    if (i === shown || hold) return;
+    way = i >= shown ? 1 : -1; shown = i;
+    var mine = ++ticket, r = data.list[i], said = false;
+    /* the words change together with the photo; on a very slow line they do not wait longer than three seconds */
+    var words = function () {
+      if (said || mine !== ticket) return;
+      said = true;
+      stage.classList.toggle('is-scene', i >= 0);
+      welcome.hidden = i >= 0; scene.hidden = true;
+      if (!r) return;
+      var name = $('[data-dn-name]'); name.textContent = r.logo ? '' : r.name;
+      if (r.logo) { var logo = new Image(+r.logoWidth, 100); logo.className = 'dn-mark'; logo.alt = r.name; logo.src = data.img + 'logos/' + r.logo; name.appendChild(logo); }
+      $('[data-dn-line]').textContent = r.line; $('[data-dn-food]').textContent = r.food; $('[data-dn-hours]').textContent = r.hours;
+      $('[data-dn-details]').href = r.url;
       scene.hidden = false;
-    }
+    };
+    window.setTimeout(words, 3000);
     names.forEach(function (n) {
       var on = +n.dataset.dnGo === i; n.setAttribute('aria-pressed', on);
       if (on && !wide.matches) { var strip = n.parentNode, a = n.getBoundingClientRect(), b = strip.getBoundingClientRect(); strip.scrollBy({ left: a.left + a.width / 2 - b.left - b.width / 2, behavior: still.matches ? 'auto' : 'smooth' }); }
     });
     load(i).then(function (img) {
+      window.setTimeout(words, img && !still.matches ? 500 : 0); /* the melt needs half a second before the new room can be seen */
       if (!img || mine !== ticket) return;
       var layer = document.createElement('div');
       layer.className = 'dn-photo is-melting';
@@ -50,7 +59,9 @@
       var done = function () { layer.classList.remove('is-melting'); while (layer.previousElementSibling) layer.previousElementSibling.remove(); };
       if (still.matches) done(); else layer.addEventListener('animationend', function (e) { if (e.target === layer) done(); });
     });
-    [i + 1, i - 1].forEach(function (n) { if (n >= 0 && n < data.list.length) load(n); });
+    /* first the photo that was asked for, then the next one in the same direction, then the one on the other side */
+    var near = function (n) { return n >= -1 && n < data.list.length && mine === ticket ? load(n) : Promise.resolve(); };
+    load(i).then(function () { return near(i + way); }).then(function () { return near(i - way); });
   }
   function choose(i, x) {
     chosen = i;
@@ -58,7 +69,21 @@
     pick.textContent = i < 0 ? data.choose : data.list[i].name;
     options.forEach(function (o, n) { o.setAttribute('aria-selected', n === i); });
     if (i >= 0) error('');
+    hours(); openDay();
     show(i, x);
+  }
+  /* The time list holds only the hours of the chosen restaurant, up to half an hour before it closes */
+  function hours() {
+    var r = data.list[chosen] || { open: '07:00', close: '01:00' }, mins = function (x) { return +x.slice(0, 2) * 60 + +x.slice(3); }, from = mins(r.open), end = mins(r.close), keep = time.value;
+    if (end <= from) end += 1440;
+    time.length = 1;
+    for (var m = from; m < end; m += 30) time.add(new Option(('0' + Math.floor(m / 60) % 24).slice(-2) + ':' + (m % 60 ? '30' : '00')));
+    time.value = keep; if (time.selectedIndex < 0) time.selectedIndex = 0;
+  }
+  function openDay() {
+    var r = data.list[chosen], day = new Date((date.value || today()) + 'T12:00').getDay();
+    if (!r || guests.value === 'many' || r.off.indexOf(day) < 0) return true;
+    error(form.dataset.dnNeedOpen.replace('{name}', r.name), date); return false;
   }
   select.addEventListener('change', function () { choose(select.value === '' ? -1 : +select.value); });
 
@@ -72,7 +97,7 @@
     if (i >= 0) pick.setAttribute('aria-activedescendant', options[i].id); else pick.removeAttribute('aria-activedescendant');
     show(i < 0 ? chosen : i, rtl ? '82%' : '18%');
   }
-  function open() { error(''); list.hidden = false; pick.setAttribute('aria-expanded', 'true'); stage.classList.add('is-picking'); if (fixed < 0 && !stage.classList.contains('is-past')) data.list.forEach(function (r, i) { load(i); }); point(chosen); }
+  function open() { error(''); list.hidden = false; pick.setAttribute('aria-expanded', 'true'); stage.classList.add('is-picking'); if (!hold && !stage.classList.contains('is-past')) data.list.forEach(function (r, i) { load(i); }); point(chosen); }
   function close(keep) {
     if (list.hidden) return;
     list.hidden = true; pick.setAttribute('aria-expanded', 'false'); stage.classList.remove('is-picking');
@@ -113,7 +138,7 @@
     n.addEventListener('pointerup', function (e) { if (down !== null && Math.abs(e.clientX - down) < 10) go(); down = null; });
   });
   var from = null;
-  stage.addEventListener('pointerdown', function (e) { from = fixed >= 0 || e.pointerType === 'mouse' || e.target.closest('.dn-strip, .dn-booking') ? null : e; });
+  stage.addEventListener('pointerdown', function (e) { from = hold || e.pointerType === 'mouse' || e.target.closest('.dn-strip, .dn-booking') ? null : e; });
   stage.addEventListener('pointerup', function (e) {
     if (!from) return;
     var dx = e.clientX - from.clientX, dy = e.clientY - from.clientY; from = null;
@@ -123,40 +148,58 @@
   });
 
   /* 4. Booking: a shortcut to the restaurant's own booking page. Nothing is sent or stored. */
+  var group; /* set on the contact page */
   var bar = $('[data-dn-booking]'), form = bar.querySelector('form'), panel = $('[data-dn-panel]'), date = $('[data-dn-date]'), out = $('[data-dn-error]');
   function error(text, field) {
     out.textContent = text;
     [pick, select, date].forEach(function (f) { if (f === field) { f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', out.id); } else { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); } });
   }
-  function today() { var d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
+  function iso(d) { return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
+  function today() { return iso(new Date()); }
+  function dayText(v) { return new Date(v + 'T12:00').toLocaleDateString(root.lang === 'ar' ? 'ar-AE-u-nu-latn' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); }
   function dateText() {
     var now = today(); date.min = now;
-    $('[data-dn-shown]').textContent = !date.value || date.value === now ? data.today : new Date(date.value + 'T12:00').toLocaleDateString(root.lang === 'ar' ? 'ar-AE-u-nu-latn' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    $('[data-dn-shown]').textContent = !date.value || date.value === now ? data.today : dayText(date.value);
   }
   date.value = today(); dateText();
-  date.addEventListener('input', function () { dateText(); error(''); });
+  date.addEventListener('input', function () { dateText(); error(''); openDay(); });
+  guests.addEventListener('change', function () { error(''); openDay(); });
   date.addEventListener('click', function () { try { date.showPicker(); } catch (e) {} });
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if ($('[data-dn-guests]').value !== 'many' && chosen < 0) { var field = wide.matches ? pick : select; error(form.dataset.dnNeedRestaurant, field); field.focus(); return; }
+  form.addEventListener('submit', function (e) { e.preventDefault(); go(); });
+  function go() {
+    var many = guests.value === 'many'; /* large groups: the events team */
+    if (!many && chosen < 0) { var field = wide.matches ? pick : select; error(form.dataset.dnNeedRestaurant, field); field.focus(); return; }
     if (date.value && date.value < today()) { error(form.dataset.dnNeedDate, date); date.focus(); return; }
-    error(''); toast('book');
-  });
-  $$('[data-dn-open]').forEach(function (a) { a.addEventListener('click', function (e) {
-    e.preventDefault();
-    if (chosen >= 0) { toast('book'); return; } /* the restaurant is known: straight to its booking page */
-    if (wide.matches) { pick.focus({ preventScroll: true }); open(); return; }
-    panel.appendChild(form); panel.showModal();
-  }); });
-  $$('[data-dn-book]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); toast('book'); }); });
+    if (!openDay()) { date.focus(); return; }
+    error('');
+    if (!many) { toast('book'); return; }
+    if (group) { if (panel.open) panel.close(); group(true); return; }
+    var q = choices(); q.set('date', date.value || today()); if (chosen >= 0) q.set('r', chosen);
+    window.location.href = 'contact.html?' + q + '#inquiry';
+  }
+  /* Every Book button: on the phone the sheet opens, filled in and still open to change. On a wide screen the bar is always in sight, so it goes straight on. */
+  function ask(i, a) {
+    if (i >= 0) choose(i);
+    if (a && a.dataset.dnDays) { /* an offer with its own days: the next one that fits, unless the chosen day does */
+      var d = new Date(today() + 'T12:00'), days = a.dataset.dnDays.split(',').map(Number);
+      while (days.indexOf(d.getDay()) < 0) d.setDate(d.getDate() + 1);
+      if (!date.value || days.indexOf(new Date(date.value + 'T12:00').getDay()) < 0) { date.value = iso(d); dateText(); error(''); }
+    }
+    if (a && a.dataset.dnTime && !(time.value >= a.dataset.dnTime && time.value < a.dataset.dnUntil)) time.value = a.dataset.dnTime; /* and its hour */
+    if (!wide.matches) { panel.appendChild(form); panel.showModal(); return; }
+    if (chosen >= 0) go(); else { pick.focus({ preventScroll: true }); open(); }
+  }
+  $$('[data-dn-open]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); ask(-1); }); });
+  $$('[data-dn-book]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); ask(+a.dataset.dnBook, a); }); });
   $('[data-dn-close]').addEventListener('click', function () { panel.close(); });
   panel.addEventListener('click', function (e) { if (e.target === panel) panel.close(); });
   panel.addEventListener('close', function () { bar.appendChild(form); error(''); toast(''); });
   wide.addEventListener('change', function () { if (panel.open) panel.close(); layout(); });
-  tall.addEventListener('change', function () { if (fixed >= 0) return; var i = shown; shown = null; show(i); });
+  tall.addEventListener('change', function () { if (hold) return; var i = shown; shown = null; show(i); });
   layout();
 
-  /* 5. Links without a page yet say so */
+  /* 5. Preview note: the booking link, the map and the small pages come later */
+  $$('[data-dn-note]').forEach(function (b) { b.addEventListener('click', function () { toast(b.dataset.dnNote); }); });
   var note = $('[data-dn-toast]'), timer;
   function toast(kind) {
     window.clearTimeout(timer);
@@ -164,14 +207,13 @@
     note.textContent = kind ? note.dataset[kind] : '';
     if (kind) timer = window.setTimeout(function () { note.textContent = ''; }, 7000);
   }
-  document.addEventListener('click', function (e) { if (e.target.closest('[data-dn-later]')) { e.preventDefault(); toast('later'); } });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toast(''); });
 
   /* 6. The bar leaves the photo and stays under the menu (wide screens only; the phone has its fixed button) */
   var head = $('.dn-header'), waiting = false;
   function follow() {
     waiting = false;
-    var past = wide.matches && stage.getBoundingClientRect().bottom < head.offsetHeight + 92;
+    var past = wide.matches && (stage.hasAttribute('data-dn-low') || stage.getBoundingClientRect().bottom < head.offsetHeight + 92);
     if (past !== stage.classList.contains('is-past')) { if (!past) close(false); stage.classList.toggle('is-past', past); }
   }
   window.addEventListener('scroll', function () { if (!waiting) { waiting = true; window.requestAnimationFrame(follow); } }, { passive: true });
@@ -179,18 +221,24 @@
   follow();
 
   /* 7. The choices travel in the link itself, nothing is stored */
-  var time = $('#dn-time'), guests = $('[data-dn-guests]'), asked = new URLSearchParams(window.location.search);
   if (/^\d{4}-\d\d-\d\d$/.test(asked.get('date') || '') && asked.get('date') >= today()) { date.value = asked.get('date'); dateText(); }
-  [[time, 'time'], [guests, 'guests']].forEach(function (p) { var v = asked.get(p[1]); if (v && [].some.call(p[0].options, function (o) { return o.value === v; })) p[0].value = v; });
   if (fixed < 0 && data.list[asked.get('r')]) choose(+asked.get('r'));
-  document.addEventListener('click', function (e) {
-    var a = e.target.closest('[data-dn-keep]'); if (!a || a.hasAttribute('data-dn-later')) return;
+  [[time, 'time'], [guests, 'guests']].forEach(function (p) { var v = asked.get(p[1]); if (v && [].some.call(p[0].options, function (o) { return o.value === v; })) p[0].value = v; });
+  error(''); openDay();
+  function choices() {
     var q = new URLSearchParams();
     if (date.value && date.value !== today()) q.set('date', date.value);
     if (time.value) q.set('time', time.value);
     if (guests.value !== '2') q.set('guests', guests.value);
+    return q;
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-dn-keep]'); if (!a) return;
+    var q = choices(), to = a.getAttribute('href').split('#');
+    if (a.dataset.dnOwn === undefined) a.dataset.dnOwn = to[0].split('?')[1] || '';
+    new URLSearchParams(a.dataset.dnOwn).forEach(function (v, k) { q.set(k, v); }); /* what the link itself asks for wins */
     if (a.dataset.dnKeep === 'all' && fixed < 0 && chosen >= 0) q.set('r', chosen);
-    q = q.toString(); a.href = a.getAttribute('href').split('?')[0] + (q ? '?' + q : '');
+    q = q.toString(); a.href = to[0].split('?')[0] + (q ? '?' + q : '') + (to[1] ? '#' + to[1] : '');
   });
 
   /* 8. Gallery: swipe, arrow keys or the two buttons */
@@ -210,5 +258,40 @@
     $('[data-dn-move]').hidden = false; mark();
   }
 
-  if (fixed < 0) window.addEventListener('load', function () { (window.requestIdleCallback || window.setTimeout)(function () { load(0); load(1); }); });
+  /* 9. Contact form: checks the fields and says that nothing is sent */
+  var inquiry = $('[data-dn-inquiry]');
+  if (inquiry) {
+    var needed = [].slice.call(inquiry.querySelectorAll('[data-need]')), who = $('#dn-ask-to');
+    var message = $('#dn-ask-text'), last = '';
+    /* nine or more: the events team, with what is known already in the message. Words somebody wrote are never lost. */
+    group = function (here) {
+      var w = data.group, r = data.list[chosen], lines = [];
+      if (r) lines.push(w.restaurant + ': ' + r.name);
+      if (here || asked.has('date')) lines.push(w.date + ': ' + dayText(date.value || today()));
+      if (time.value) lines.push(w.time + ': ' + time.value);
+      var text = lines.concat(w.count + ': ').join('\n'), own = (last ? message.value.replace(last, '') : message.value).trim();
+      who.value = 'events'; $('[data-dn-why]').textContent = w.why;
+      message.value = (own ? own + '\n\n' : '') + text; last = text;
+      needed.forEach(function (f) { if (f.hasAttribute('aria-invalid')) check(f); });
+      if (here) { $('#inquiry').scrollIntoView(); message.focus({ preventScroll: true }); message.setSelectionRange(message.value.length, message.value.length); }
+    };
+    if (data.list[asked.get('r')]) who.value = asked.get('r');
+    var check = function (f) {
+      var text = !f.value.trim() ? f.dataset.need : f.validity.valid ? '' : f.dataset.bad || f.dataset.need, line = document.getElementById(f.id + '-error');
+      line.textContent = text;
+      if (text) { f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', line.id); } else { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); }
+      return !text;
+    };
+    if (asked.get('guests') === 'many') group();
+    needed.forEach(function (f) { f.addEventListener('input', function () { if (f.hasAttribute('aria-invalid')) check(f); }); });
+    inquiry.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var wrong = needed.filter(function (f) { return !check(f); }), line = $('[data-dn-inquiry-note]');
+      if (!line.dataset.first) line.dataset.first = line.textContent;
+      line.textContent = wrong.length ? line.dataset.first : inquiry.dataset.done;
+      if (wrong[0]) wrong[0].focus();
+    });
+  }
+
+  if (!hold) window.addEventListener('load', function () { (window.requestIdleCallback || window.setTimeout)(function () { load(0).then(function () { load(1); }); }); });
 })();

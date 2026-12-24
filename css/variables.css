@@ -78,6 +78,7 @@
   --dn-on-dark: #ffffff;
   --dn-line-photo: rgb(255 255 255 / 0.38);
   --dn-error: #ffd9c7;
+  --dn-wrong: #a3321c;
   --dn-photo-wait: #3a2a22;
   --dn-cream: #f6f0e6;
   --dn-line: rgb(20 33 31 / 0.2);
@@ -96,6 +97,8 @@
   --dn-size-tile-small: 1.25rem;
   --dn-size-body: 1.0625rem;
   --dn-size-label: 0.9375rem;
+  --dn-mark: clamp(3.75rem, 2.6rem + 3.6vw, 6.5rem);
+  --dn-mark-tile: clamp(2.5rem, 1.9rem + 1.8vw, 4rem);
   --dn-track: 0.045em;
   --dn-case: uppercase;
   --dn-lines-display: 1.12;
