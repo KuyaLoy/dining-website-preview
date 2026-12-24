@@ -25,7 +25,7 @@
   <meta property="og:image:alt" content="Winter under the lanterns, Offers">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" as="image" type="image/webp" href="img/offers-hero-t.webp" media="(max-width: 56.24em) and (orientation: portrait)" fetchpriority="high">
-  <link rel="preload" as="font" type="font/woff2" href="fonts/almarai-400-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/hanken-grotesk-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/tenor-sans-400-latin.woff2" crossorigin>
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
@@ -44,7 +44,7 @@
   </header>
 
   <main id="main">
-    <section class="dn-stage is-scene" data-dn-stage>
+    <section class="dn-stage is-scene" id="lanterns" data-dn-stage>
       <div class="dn-photos" data-dn-photos aria-hidden="true">
         <picture class="dn-photo is-first">
           <source media="(max-width: 56.24em) and (orientation: portrait)" srcset="img/offers-hero-t.webp">
@@ -55,15 +55,15 @@
 
       <div class="dn-scene" data-dn-scene>
         <h1 class="dn-scene__name">Winter under the lanterns</h1>
-        <p class="dn-scene__line">Four courses by the sea at Velmara, cooked over coals as night falls.</p>
-        <p class="dn-scene__facts"><span>Fridays and Saturdays, 18:00, until 28 February</span><span>AED 000 for each guest</span></p>
-        <p class="dn-scene__go"><a class="dn-button" href="#book" data-dn-book="0" data-dn-time="18:00" data-dn-days="5,6">Book this dinner</a><a class="dn-scene__link" href="#all">See all offers</a></p>
+        <p class="dn-scene__line">Four courses by the sea at Velmara, cooked over coals as night falls. We start at six, with the lamps already lit in the palms and a blanket on every chair.</p>
+        <p class="dn-scene__facts"><span>Fridays and Saturdays, 18:00, until 28 February</span><span>AED 000 for each guest</span><a class="dn-scene__link" href="#all">See the other offers</a></p>
       </div>
 
       <div class="dn-booking" id="book" data-dn-booking>
-        <form class="dn-booking__form" novalidate aria-label="Book a table" data-dn-need-restaurant="Choose a restaurant first" data-dn-need-date="Choose today or a later date" data-dn-need-open="{name} is closed on Mondays. Choose another day.">
+        <a class="dn-logo dn-booking__logo" href="index.html" data-dn-keep aria-label="Your logo, Dining, main page">Your logo</a>
+        <form class="dn-booking__form" novalidate aria-label="Book a table" data-dn-need-restaurant="Choose a restaurant first" data-dn-need-date="Choose today or a later date" data-dn-need-open="{name} is closed on Mondays. Choose another day." data-dn-moved="{name} takes no more tables today. The date is now {day}." data-dn-moved-all="No more tables today. The date is now {day}." data-dn-only-for="{name}: {when}" data-dn-moved-closed="{name} is closed on Mondays. The date is now {day}." data-dn-moved-offer="{name}: {when}. The date is now {day}." data-dn-ended="{name}: {when}. There are no dates left.">
           <div class="dn-field dn-field--restaurant">
-            <label class="dn-field__label" id="dn-r" for="dn-restaurant">Restaurant</label>
+            <label class="dn-field__label" id="dn-r" for="dn-restaurant"><span data-dn-r>Restaurant</span><span class="dn-field__offer" data-dn-offer hidden></span></label>
             <select class="dn-field__input" id="dn-restaurant" data-dn-restaurant>
               <option value="">Choose a restaurant</option>
               <option value="0">Velmara</option>
@@ -91,7 +91,7 @@
           </div>
           <div class="dn-field dn-field--date">
             <label class="dn-field__label" for="dn-date">Date</label>
-            <span class="dn-field__shown" data-dn-shown aria-hidden="true">Today</span>
+            <span class="dn-field__shown" aria-hidden="true"><span data-dn-shown>Today</span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 4.5h15v13h-15zM2.5 8.5h15M6.5 2v4M13.5 2v4"/></svg></span>
             <input class="dn-field__input" id="dn-date" type="date" data-dn-date>
           </div>
           <div class="dn-field">
@@ -102,29 +102,14 @@
             <label class="dn-field__label" for="dn-guests">Guests</label>
             <select class="dn-field__input" id="dn-guests" data-dn-guests><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="many">9 or more</option></select>
           </div>
-          <button class="dn-button dn-booking__go" type="submit">Book a table</button>
+          <button class="dn-button dn-booking__go" type="submit" data-dn-send>Book a table</button>
           <p class="dn-booking__error" role="alert" id="dn-error" data-dn-error></p>
         </form>
       </div>
     </section>
 
-    <section class="dn-story dn-lantern" id="lanterns" aria-labelledby="dn-lantern-title">
-      <div class="dn-story__photo"><img src="img/o-story.webp" srcset="img/o-story-m.webp 900w, img/o-story.webp 1600w" sizes="(max-width: 56.24em) 100vw, 58vw" width="1600" height="1067" alt="Tables with candles on a wooden deck above the sea at dusk" loading="lazy" decoding="async"></div>
-      <div class="dn-story__words">
-        <h2 class="dn-title" id="dn-lantern-title">Dinner by the sea</h2>
-        <p class="dn-story__text">We start at six, with the lamps already lit in the palms. Four courses are cooked over coals on the sand, a few steps from the sea.</p>
-        <p class="dn-story__text">Blankets are on every chair.</p>
-        <dl class="dn-facts">
-          <div class="dn-facts__row"><dt>Where</dt><dd><a href="velmara.html" data-dn-keep>Velmara</a></dd></div>
-          <div class="dn-facts__row"><dt>When</dt><dd>Fridays and Saturdays, 18:00, until 28 February</dd></div>
-          <div class="dn-facts__row"><dt>Price</dt><dd>AED 000 for each guest</dd></div>
-        </dl>
-        <a class="dn-button dn-lantern__book" href="#book" data-dn-book="0" data-dn-time="18:00" data-dn-days="5,6">Book this dinner</a>
-      </div>
-    </section>
-
     <section class="dn-offers dn-offers--all" id="all" aria-labelledby="dn-all-title">
-      <div class="dn-offers__head"><h2 class="dn-title" id="dn-all-title">One from each of the others</h2><p class="dn-lead">Every offer is booked at the restaurant itself.</p></div>
+      <div class="dn-offers__head"><h2 class="dn-title" id="dn-all-title">Eight more offers</h2><p class="dn-lead">One from each of the other restaurants, booked at the restaurant itself.</p></div>
       <div class="dn-offers__list">
         <article class="dn-offer">
           <div class="dn-offer__photo"><img src="img/grand-a.webp" srcset="img/grand-a-m.webp 800w, img/grand-a.webp 1400w" sizes="(max-width: 47.99em) 100vw, 55vw" width="1400" height="1050" alt="Round table laid for dinner with a tall white candle" loading="lazy" decoding="async"></div>
@@ -132,7 +117,7 @@
           <p class="dn-offer__place"><a href="maison-orlenne.html" data-dn-keep>Maison Orlenne</a><span>French</span></p>
           <p class="dn-offer__text">The chef’s choice for the whole table, from a first small bite to dessert.</p>
           <p class="dn-offer__facts"><span><span class="dn-sr">When: </span>Every day, 19:00 to 21:30</span><span><span class="dn-sr">Price: </span>AED 000 for each guest</span></p>
-          <a class="dn-offer__book" href="#book" data-dn-book="1" data-dn-time="19:00" data-dn-until="21:30">Book this offer<span class="dn-sr">: The five-course evening</span></a>
+          <a class="dn-offer__book" href="#book" data-dn-book="1" data-dn-time="19:00" data-dn-until="21:30" data-dn-title="The five-course evening" data-dn-when="Every day, 19:00 to 21:30">Book this offer<span class="dn-sr">: The five-course evening</span></a>
         </article>
         <article class="dn-offer">
           <div class="dn-offer__photo"><img src="img/gold-a.webp" srcset="img/gold-a-m.webp 800w, img/gold-a.webp 1400w" sizes="(max-width: 47.99em) 100vw, 55vw" width="1400" height="1050" alt="Chocolate tart with blackberries on a wide white plate" loading="lazy" decoding="async"></div>
@@ -140,7 +125,7 @@
           <p class="dn-offer__place"><a href="ilvarne.html" data-dn-keep>Ilvarne</a><span>Modern European</span></p>
           <p class="dn-offer__text">All seven courses, served a little faster, for guests with plans after dinner.</p>
           <p class="dn-offer__facts"><span><span class="dn-sr">When: </span>Tuesday to Thursday, 19:00</span><span><span class="dn-sr">Price: </span>AED 000 for each guest</span></p>
-          <a class="dn-offer__book" href="#book" data-dn-book="2" data-dn-days="2,3,4" data-dn-time="19:00" data-dn-until="19:00">Book this offer<span class="dn-sr">: The first table</span></a>
+          <a class="dn-offer__book" href="#book" data-dn-book="2" data-dn-days="2,3,4" data-dn-time="19:00" data-dn-until="19:00" data-dn-title="The first table" data-dn-when="Tuesday to Thursday, 19:00">Book this offer<span class="dn-sr">: The first table</span></a>
         </article>
         <article class="dn-offer">
           <div class="dn-offer__photo"><img src="img/counter-a.webp" srcset="img/counter-a-m.webp 800w, img/counter-a.webp 1400w" sizes="(max-width: 47.99em) 100vw, 55vw" width="1400" height="1050" alt="Tuna nigiri and pickled ginger on a wooden stand" loading="lazy" decoding="async"></div>
@@ -148,7 +133,7 @@
           <p class="dn-offer__place"><a href="tsukihane.html" data-dn-keep>Tsukihane</a><span>Japanese</span></p>
           <p class="dn-offer__text">The chef’s own order, one piece at a time, with soup to finish.</p>
           <p class="dn-offer__facts"><span><span class="dn-sr">When: </span>Tuesday to Sunday, 21:00</span><span><span class="dn-sr">Price: </span>AED 000 for each guest</span></p>
-          <a class="dn-offer__book" href="#book" data-dn-book="3" data-dn-days="2,3,4,5,6,0" data-dn-time="21:00" data-dn-until="21:00">Book this offer<span class="dn-sr">: Twelve pieces</span></a>
+          <a class="dn-offer__book" href="#book" data-dn-book="3" data-dn-days="2,3,4,5,6,0" data-dn-time="21:00" data-dn-until="21:00" data-dn-title="Twelve pieces" data-dn-when="Tuesday to Sunday, 21:00">Book this offer<span class="dn-sr">: Twelve pieces</span></a>
         </article>
         <article class="dn-offer">
           <div class="dn-offer__photo"><img src="img/fire-a.webp" srcset="img/fire-a-m.webp 800w, img/fire-a.webp 1400w" sizes="(max-width: 47.99em) 100vw, 55vw" width="1400" height="1050" alt="Tomahawk steak carved in slices beside its bone" loading="lazy" decoding="async"></div>
@@ -156,7 +141,7 @@
           <p class="dn-offer__place"><a href="cinderhall.html" data-dn-keep>Cinderhall</a><span>Wood-fire grill</span></p>
           <p class="dn-offer__text">One kilo on the bone, three sides from the embers and both sauces.</p>
           <p class="dn-offer__facts"><span><span class="dn-sr">When: </span>Every day, from 18:00</span><span><span class="dn-sr">Price: </span>AED 000 for two to three</span></p>
-          <a class="dn-offer__book" href="#book" data-dn-book="4" data-dn-time="18:00" data-dn-until="24:00">Book this offer<span class="dn-sr">: The cut for the table</span></a>
+          <a class="dn-offer__book" href="#book" data-dn-book="4" data-dn-time="18:00" data-dn-until="24:00" data-dn-title="The cut for the table" data-dn-when="Every day, from 18:00">Book this offer<span class="dn-sr">: The cut for the table</span></a>
         </article>
         <article class="dn-offer">
           <div class="dn-offer__photo"><img src="img/levant-a.webp" srcset="img/levant-a-m.webp 800w, img/levant-a.webp 1400w" sizes="(max-width: 47.99em) 100vw, 55vw" width="1400" height="1050" alt="Family table full of shared dishes, bread and soup" loading="lazy" decoding="async"></div>
@@ -164,15 +149,15 @@
           <p class="dn-offer__place"><a href="dar-loulwan.html" data-dn-keep>Dar Loulwan</a><span>Levantine</span></p>
           <p class="dn-offer__text">Twelve small plates, two grills and sweets, for families of every size.</p>
           <p class="dn-offer__facts"><span><span class="dn-sr">When: </span>Fridays, 12:30 to 17:00</span><span><span class="dn-sr">Price: </span>AED 000 for each guest, AED 000 for a child</span></p>
-          <a class="dn-offer__book" href="#book" data-dn-book="5" data-dn-days="5" data-dn-time="12:30" data-dn-until="17:00">Book this offer<span class="dn-sr">: The Friday table</span></a>
+          <a class="dn-offer__book" href="#book" data-dn-book="5" data-dn-days="5" data-dn-time="12:30" data-dn-until="17:00" data-dn-title="The Friday table" data-dn-when="Fridays, 12:30 to 17:00">Book this offer<span class="dn-sr">: The Friday table</span></a>
         </article>
         <article class="dn-offer">
-          <div class="dn-offer__photo"><img src="img/garden-a.webp" srcset="img/garden-a-m.webp 800w, img/garden-a.webp 1400w" sizes="(max-width: 47.99em) 100vw, 55vw" width="1400" height="1050" alt="Candles on tables under an olive tree" loading="lazy" decoding="async"></div>
+          <div class="dn-offer__photo"><img src="img/garden-a.webp" srcset="img/garden-a-m.webp 800w, img/garden-a.webp 1400w" sizes="(max-width: 47.99em) 100vw, 55vw" width="1400" height="1050" alt="Burrata with roasted tomatoes and basil" loading="lazy" decoding="async"></div>
           <h3 class="dn-offer__name">Supper before the lanterns</h3>
           <p class="dn-offer__place"><a href="olmeraie.html" data-dn-keep>Olmeraie</a><span>Mediterranean</span></p>
           <p class="dn-offer__text">Two courses in the last hour of daylight.</p>
           <p class="dn-offer__facts"><span><span class="dn-sr">When: </span>Every day, 17:00 to 18:30</span><span><span class="dn-sr">Price: </span>AED 000 for each guest</span></p>
-          <a class="dn-offer__book" href="#book" data-dn-book="6" data-dn-time="17:00" data-dn-until="18:30">Book this offer<span class="dn-sr">: Supper before the lanterns</span></a>
+          <a class="dn-offer__book" href="#book" data-dn-book="6" data-dn-time="17:00" data-dn-until="18:30" data-dn-title="Supper before the lanterns" data-dn-when="Every day, 17:00 to 18:30">Book this offer<span class="dn-sr">: Supper before the lanterns</span></a>
         </article>
         <article class="dn-offer">
           <div class="dn-offer__photo"><img src="img/brasserie-a.webp" srcset="img/brasserie-a-m.webp 800w, img/brasserie-a.webp 1400w" sizes="(max-width: 47.99em) 100vw, 55vw" width="1400" height="1050" alt="Two croissants on a dark plate with a glass of milk" loading="lazy" decoding="async"></div>
@@ -180,7 +165,7 @@
           <p class="dn-offer__place"><a href="brasserie-tessier.html" data-dn-keep>Brasserie Tessier</a><span>All-day dining</span></p>
           <p class="dn-offer__text">Eggs your way, the pastry basket, juice and coffee.</p>
           <p class="dn-offer__facts"><span><span class="dn-sr">When: </span>Monday to Friday, 07:00 to 11:00</span><span><span class="dn-sr">Price: </span>AED 000 for each guest</span></p>
-          <a class="dn-offer__book" href="#book" data-dn-book="7" data-dn-days="1,2,3,4,5" data-dn-time="07:00" data-dn-until="11:00">Book this offer<span class="dn-sr">: Breakfast, unhurried</span></a>
+          <a class="dn-offer__book" href="#book" data-dn-book="7" data-dn-days="1,2,3,4,5" data-dn-time="07:00" data-dn-until="11:00" data-dn-title="Breakfast, unhurried" data-dn-when="Monday to Friday, 07:00 to 11:00">Book this offer<span class="dn-sr">: Breakfast, unhurried</span></a>
         </article>
         <article class="dn-offer">
           <div class="dn-offer__photo"><img src="img/lounge-a.webp" srcset="img/lounge-a-m.webp 800w, img/lounge-a.webp 1400w" sizes="(max-width: 47.99em) 100vw, 55vw" width="1400" height="1050" alt="Cup of tea and a scone with jam on a dark table" loading="lazy" decoding="async"></div>
@@ -188,7 +173,7 @@
           <p class="dn-offer__place"><a href="the-halden-room.html" data-dn-keep>The Halden Room</a><span>Lounge and light plates</span></p>
           <p class="dn-offer__text">Three savoury bites, three sweet ones and a pot of tea by the fire.</p>
           <p class="dn-offer__facts"><span><span class="dn-sr">When: </span>Every day, 17:00 to 20:00</span><span><span class="dn-sr">Price: </span>AED 000 for two</span></p>
-          <a class="dn-offer__book" href="#book" data-dn-book="8" data-dn-time="17:00" data-dn-until="20:00">Book this offer<span class="dn-sr">: Tea after dark</span></a>
+          <a class="dn-offer__book" href="#book" data-dn-book="8" data-dn-time="17:00" data-dn-until="20:00" data-dn-title="Tea after dark" data-dn-when="Every day, 17:00 to 20:00">Book this offer<span class="dn-sr">: Tea after dark</span></a>
         </article>
       </div>
     </section>
@@ -197,7 +182,7 @@
   <footer class="dn-foot">
     <div class="dn-foot__top">
       <p class="dn-foot__line">See you at the table</p>
-      <a class="dn-button" href="#book" data-dn-open>Book a table</a>
+      <a class="dn-button dn-foot__book" href="#book" data-dn-open>Book a table</a>
     </div>
     <div class="dn-foot__cols">
       <nav class="dn-foot__outlets" aria-labelledby="dn-foot-r">
@@ -220,7 +205,7 @@
     <a class="dn-tabs__link" href="index.html" data-dn-keep>Dining</a>
     <a class="dn-tabs__link" href="offers.html" aria-current="page" data-dn-keep>Offers</a>
     <a class="dn-tabs__link" href="contact.html" data-dn-keep>Contact</a>
-    <a class="dn-button dn-tabs__book" href="#book" data-dn-open>Book a table</a>
+    <a class="dn-button dn-tabs__book" href="#book" data-dn-open="keep" data-dn-send>Book a table</a>
   </nav>
 
   <dialog class="dn-panel" aria-labelledby="dn-panel-title" data-dn-panel>
@@ -230,6 +215,6 @@
     </div>
   </dialog>
   <p class="dn-toast" role="status" data-dn-toast data-book="This is a preview. The booking link is added once your booking platform is known." data-map="This is a preview. The real address will open the map." data-link="This is a preview. Your own page will be linked here."></p>
-  <script type="application/json" id="dn-data">{"fixed":-1,"hold":true,"list":[{"id":"sea","name":"Velmara","food":"Seafood","line":"Candlelit tables on the deck, a few steps above the sea.","time":"18:00 to 00:00","hours":"18:00 to 00:00","open":"18:00","close":"00:00","off":[],"logo":"velmara.svg","slug":"velmara","url":"velmara.html","logoWidth":"340"},{"id":"grand","name":"Maison Orlenne","food":"French","line":"White linen, silver candlesticks and the long way through dinner.","time":"19:00 to 23:30","hours":"19:00 to 23:30","open":"19:00","close":"23:30","off":[],"logo":"","slug":"maison-orlenne","url":"maison-orlenne.html","logoWidth":0},{"id":"gold","name":"Ilvarne","food":"Modern European","line":"Seven courses in a small room lined with gold.","time":"19:00 to 23:00","hours":"Tue to Sun, 19:00 to 23:00","open":"19:00","close":"23:00","off":[1],"logo":"","slug":"ilvarne","url":"ilvarne.html","logoWidth":0},{"id":"counter","name":"Tsukihane","food":"Japanese","line":"Ten seats at the counter, and the chef on the other side.","time":"18:30 to 23:30","hours":"Tue to Sun, 18:30 to 23:30","open":"18:30","close":"23:30","off":[1],"logo":"tsukihane.svg","slug":"tsukihane","url":"tsukihane.html","logoWidth":"461"},{"id":"fire","name":"Cinderhall","food":"Wood-fire grill","line":"Prime cuts over oak embers, carved at the table.","time":"18:00 to 00:00","hours":"18:00 to 00:00","open":"18:00","close":"00:00","off":[],"logo":"cinderhall.svg","slug":"cinderhall","url":"cinderhall.html","logoWidth":"283"},{"id":"levant","name":"Dar Loulwan","food":"Levantine","line":"Charcoal, warm bread and a table made for sharing.","time":"12:30 to 00:00","hours":"12:30 to 00:00","open":"12:30","close":"00:00","off":[],"logo":"","slug":"dar-loulwan","url":"dar-loulwan.html","logoWidth":0},{"id":"garden","name":"Olmeraie","food":"Mediterranean","line":"Dinner under the old tree, with lanterns in its branches.","time":"17:00 to 23:30","hours":"17:00 to 23:30","open":"17:00","close":"23:30","off":[],"logo":"","slug":"olmeraie","url":"olmeraie.html","logoWidth":0},{"id":"brasserie","name":"Brasserie Tessier","food":"All-day dining","line":"Morning light, long lunches and an unhurried supper.","time":"07:00 to 23:00","hours":"07:00 to 23:00","open":"07:00","close":"23:00","off":[],"logo":"","slug":"brasserie-tessier","url":"brasserie-tessier.html","logoWidth":0},{"id":"lounge","name":"The Halden Room","food":"Lounge and light plates","line":"Leather, firelight and one more hour together.","time":"17:00 to 01:00","hours":"17:00 to 01:00","open":"17:00","close":"01:00","off":[],"logo":"","slug":"the-halden-room","url":"the-halden-room.html","logoWidth":0}],"all":{"h":"Dine by the water","s":"Nine restaurants on the Dubai waterfront"},"today":"Today","choose":"Choose a restaurant","any":"Any time","img":"img/"}</script>
+  <script type="application/json" id="dn-data">{"fixed":-1,"hold":true,"list":[{"id":"sea","name":"Velmara","food":"Seafood","line":"Candlelit tables on the deck, a few steps above the sea.","time":"18:00 to 00:00","hours":"18:00 to 00:00","open":"18:00","close":"00:00","off":[],"logo":"velmara.svg","slug":"velmara","url":"velmara.html","tags":["water","dinner","late"],"logoWidth":"332"},{"id":"grand","name":"Maison Orlenne","food":"French","line":"White linen, silver candlesticks and the long way through dinner.","time":"19:00 to 23:30","hours":"19:00 to 23:30","open":"19:00","close":"23:30","off":[],"logo":"maison-orlenne.svg","slug":"maison-orlenne","url":"maison-orlenne.html","tags":["dinner"],"logoWidth":"423"},{"id":"gold","name":"Ilvarne","food":"Modern European","line":"Seven courses in a small room lined with gold.","time":"19:00 to 23:00","hours":"Tue to Sun, 19:00 to 23:00","open":"19:00","close":"23:00","off":[1],"logo":"ilvarne.svg","slug":"ilvarne","url":"ilvarne.html","tags":["dinner"],"logoWidth":"432"},{"id":"counter","name":"Tsukihane","food":"Japanese","line":"Ten seats at the counter, and the chef on the other side.","time":"18:30 to 23:30","hours":"Tue to Sun, 18:30 to 23:30","open":"18:30","close":"23:30","off":[1],"logo":"tsukihane.svg","slug":"tsukihane","url":"tsukihane.html","tags":["dinner"],"logoWidth":"460"},{"id":"fire","name":"Cinderhall","food":"Wood-fire grill","line":"Prime cuts over oak embers, carved at the table.","time":"18:00 to 00:00","hours":"18:00 to 00:00","open":"18:00","close":"00:00","off":[],"logo":"cinderhall.svg","slug":"cinderhall","url":"cinderhall.html","tags":["water","dinner","late"],"logoWidth":"279"},{"id":"levant","name":"Dar Loulwan","food":"Levantine","line":"Charcoal, warm bread and a table made for sharing.","time":"12:30 to 00:00","hours":"12:30 to 00:00","open":"12:30","close":"00:00","off":[],"logo":"dar-loulwan.svg","slug":"dar-loulwan","url":"dar-loulwan.html","tags":["lunch","dinner","late"],"logoWidth":"471"},{"id":"garden","name":"Olmeraie","food":"Mediterranean","line":"Dinner under the old tree, with lanterns in its branches.","time":"17:00 to 23:30","hours":"17:00 to 23:30","open":"17:00","close":"23:30","off":[],"logo":"olmeraie.svg","slug":"olmeraie","url":"olmeraie.html","tags":["water","dinner"],"logoWidth":"433"},{"id":"brasserie","name":"Brasserie Tessier","food":"All-day dining","line":"Morning light, long lunches and an unhurried supper.","time":"07:00 to 23:00","hours":"07:00 to 23:00","open":"07:00","close":"23:00","off":[],"logo":"brasserie-tessier.svg","slug":"brasserie-tessier","url":"brasserie-tessier.html","tags":["lunch","dinner"],"logoWidth":"278"},{"id":"lounge","name":"The Halden Room","food":"Lounge and light plates","line":"Leather, firelight and one more hour together.","time":"17:00 to 01:00","hours":"17:00 to 01:00","open":"17:00","close":"01:00","off":[],"logo":"the-halden-room.svg","slug":"the-halden-room","url":"the-halden-room.html","tags":["late"],"logoWidth":"399"}],"all":{"h":"Dine by the water","s":"Nine restaurants on the Dubai waterfront"},"today":"Today","choose":"Choose a restaurant","any":"Any time","img":"img/","offer":{"i":0,"name":"Winter under the lanterns","when":"Fridays and Saturdays, 18:00, until 28 February","days":"5,6","time":"18:00","until":"18:00","last":"2027-02-28"},"book":"Book a table","bookOffer":"Book this offer"}</script>
 </body>
 </html>

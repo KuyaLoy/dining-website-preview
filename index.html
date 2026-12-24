@@ -25,7 +25,7 @@
   <meta property="og:image:alt" content="Dine by the water, Nine restaurants on the Dubai waterfront">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" as="image" type="image/webp" href="img/city-t.webp" media="(max-width: 56.24em) and (orientation: portrait)" fetchpriority="high">
-  <link rel="preload" as="font" type="font/woff2" href="fonts/almarai-400-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="fonts/hanken-grotesk-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/tenor-sans-400-latin.woff2" crossorigin>
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/style.css">
@@ -65,6 +65,7 @@
         <p class="dn-scene__facts"><span data-dn-food></span><span data-dn-hours></span><a class="dn-scene__link" href="#restaurants" data-dn-details data-dn-keep>See the restaurant</a></p>
       </div>
 
+      <div class="dn-names">
       <div class="dn-strip" role="group" aria-label="Restaurants" data-dn-strip>
         <button class="dn-strip__item" type="button" aria-pressed="true" data-dn-go="-1">All nine</button>
         <button class="dn-strip__item" type="button" aria-pressed="false" data-dn-go="0">Velmara</button>
@@ -77,11 +78,17 @@
         <button class="dn-strip__item" type="button" aria-pressed="false" data-dn-go="7">Brasserie Tessier</button>
         <button class="dn-strip__item" type="button" aria-pressed="false" data-dn-go="8">The Halden Room</button>
       </div>
+      <div class="dn-names__move" data-dn-turns hidden>
+        <button class="dn-names__turn" type="button" data-dn-turn="-1" aria-label="Previous restaurant"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="dn-names__turn" type="button" data-dn-turn="1" aria-label="Next restaurant"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      </div>
 
       <div class="dn-booking" id="book" data-dn-booking>
-        <form class="dn-booking__form" novalidate aria-label="Book a table" data-dn-need-restaurant="Choose a restaurant first" data-dn-need-date="Choose today or a later date" data-dn-need-open="{name} is closed on Mondays. Choose another day.">
+        <a class="dn-logo dn-booking__logo" href="index.html" data-dn-keep aria-label="Your logo, Dining, main page">Your logo</a>
+        <form class="dn-booking__form" novalidate aria-label="Book a table" data-dn-need-restaurant="Choose a restaurant first" data-dn-need-date="Choose today or a later date" data-dn-need-open="{name} is closed on Mondays. Choose another day." data-dn-moved="{name} takes no more tables today. The date is now {day}." data-dn-moved-all="No more tables today. The date is now {day}." data-dn-only-for="{name}: {when}" data-dn-moved-closed="{name} is closed on Mondays. The date is now {day}." data-dn-moved-offer="{name}: {when}. The date is now {day}." data-dn-ended="{name}: {when}. There are no dates left.">
           <div class="dn-field dn-field--restaurant">
-            <label class="dn-field__label" id="dn-r" for="dn-restaurant">Restaurant</label>
+            <label class="dn-field__label" id="dn-r" for="dn-restaurant"><span data-dn-r>Restaurant</span><span class="dn-field__offer" data-dn-offer hidden></span></label>
             <select class="dn-field__input" id="dn-restaurant" data-dn-restaurant>
               <option value="">Choose a restaurant</option>
               <option value="0">Velmara</option>
@@ -109,7 +116,7 @@
           </div>
           <div class="dn-field dn-field--date">
             <label class="dn-field__label" for="dn-date">Date</label>
-            <span class="dn-field__shown" data-dn-shown aria-hidden="true">Today</span>
+            <span class="dn-field__shown" aria-hidden="true"><span data-dn-shown>Today</span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 4.5h15v13h-15zM2.5 8.5h15M6.5 2v4M13.5 2v4"/></svg></span>
             <input class="dn-field__input" id="dn-date" type="date" data-dn-date>
           </div>
           <div class="dn-field">
@@ -120,7 +127,7 @@
             <label class="dn-field__label" for="dn-guests">Guests</label>
             <select class="dn-field__input" id="dn-guests" data-dn-guests><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="many">9 or more</option></select>
           </div>
-          <button class="dn-button dn-booking__go" type="submit">Book a table</button>
+          <button class="dn-button dn-booking__go" type="submit" data-dn-send>Book a table</button>
           <p class="dn-booking__error" role="alert" id="dn-error" data-dn-error></p>
         </form>
       </div>
@@ -135,7 +142,7 @@
         <h2 class="dn-title" id="dn-season-title">Winter under the lanterns</h2>
         <p class="dn-season__text">Four courses by the sea at Velmara, cooked over coals as night falls.</p>
         <p class="dn-season__facts"><span>Fridays and Saturdays, 18:00, until 28 February</span><span>AED 000 for each guest</span></p>
-        <a class="dn-button dn-button--light" href="offers.html#lanterns" data-dn-keep>See the offer</a>
+        <a class="dn-button dn-button--light" href="offers.html" data-dn-keep>See the offer</a>
       </div>
     </section>
 
@@ -143,76 +150,80 @@
       <div class="dn-outlets__head">
         <h2 class="dn-title" id="dn-outlets-title">Nine restaurants</h2>
         <p class="dn-lead">Choose by the view, the food or the hour.</p>
+        <div class="dn-filter" role="group" aria-label="Show" data-dn-filter hidden>
+          <button class="dn-filter__item" type="button" aria-pressed="true" data-dn-tag="">All</button><button class="dn-filter__item" type="button" aria-pressed="false" data-dn-tag="water">By the water</button><button class="dn-filter__item" type="button" aria-pressed="false" data-dn-tag="lunch">Lunch</button><button class="dn-filter__item" type="button" aria-pressed="false" data-dn-tag="dinner">Dinner</button><button class="dn-filter__item" type="button" aria-pressed="false" data-dn-tag="late">Late night</button>
+          <span class="dn-sr" role="status" data-dn-found data-one="restaurant" data-many="restaurants"></span>
+        </div>
       </div>
-      <ul class="dn-tiles">
-        <li class="dn-tile dn-tile--1">
-          <picture class="dn-tile__photo"><img src="img/sea-w.webp" srcset="img/sea-ws.webp 780w, img/sea-w.webp 1440w" sizes="(max-width: 47.99em) 100vw, 67vw" width="1440" height="960" alt="" loading="lazy" decoding="async"></picture>
+      <ul class="dn-tiles" data-dn-tiles>
+        <li class="dn-tile dn-tile--1" data-dn-tags="water dinner late">
+          <picture class="dn-tile__photo"><source media="(max-width: 47.99em)" srcset="img/sea-n.webp"><img src="img/sea-w.webp" srcset="img/sea-ws.webp 780w, img/sea-w.webp 1440w" sizes="67vw" width="1440" height="960" alt="" loading="lazy" decoding="async"></picture>
           <div class="dn-tile__words">
-            <h3 class="dn-tile__name"><a href="velmara.html" data-dn-keep><img class="dn-mark" src="img/logos/velmara.svg" alt="Velmara" width="340" height="100"></a></h3>
+            <h3 class="dn-tile__name"><a href="velmara.html" data-dn-keep><img class="dn-mark" src="img/logos/velmara.svg" alt="Velmara" width="332" height="100"></a></h3>
             <p class="dn-tile__facts"><span>Seafood</span><span>18:00 to 00:00</span></p>
             <p class="dn-tile__links"><a href="files/velmara-food-menu.pdf" target="_blank" rel="noopener">Menu<span class="dn-sr"> Velmara, menu, PDF, opens in a new tab</span></a><a href="#book" data-dn-book="0">Book<span class="dn-sr"> at Velmara</span></a></p>
           </div>
         </li>
-        <li class="dn-tile dn-tile--2">
-          <picture class="dn-tile__photo"><img src="img/grand-p.webp" srcset="img/grand-ps.webp 480w, img/grand-p.webp 960w" sizes="(max-width: 47.99em) 50vw, 34vw" width="960" height="1200" alt="" loading="lazy" decoding="async"></picture>
+        <li class="dn-tile dn-tile--2" data-dn-tags="dinner">
+          <picture class="dn-tile__photo"><source media="(max-width: 47.99em)" srcset="img/grand-n.webp"><img src="img/grand-p.webp" srcset="img/grand-ps.webp 480w, img/grand-p.webp 960w" sizes="34vw" width="960" height="1200" alt="" loading="lazy" decoding="async"></picture>
           <div class="dn-tile__words">
-            <h3 class="dn-tile__name"><a href="maison-orlenne.html" data-dn-keep>Maison Orlenne</a></h3>
+            <h3 class="dn-tile__name"><a href="maison-orlenne.html" data-dn-keep><img class="dn-mark" src="img/logos/maison-orlenne.svg" alt="Maison Orlenne" width="423" height="100"></a></h3>
             <p class="dn-tile__facts"><span>French</span><span>19:00 to 23:30</span></p>
             <p class="dn-tile__links"><a href="files/maison-orlenne-food-menu.pdf" target="_blank" rel="noopener">Menu<span class="dn-sr"> Maison Orlenne, menu, PDF, opens in a new tab</span></a><a href="#book" data-dn-book="1">Book<span class="dn-sr"> at Maison Orlenne</span></a></p>
           </div>
         </li>
-        <li class="dn-tile dn-tile--3">
-          <picture class="dn-tile__photo"><img src="img/gold-p.webp" srcset="img/gold-ps.webp 480w, img/gold-p.webp 960w" sizes="(max-width: 47.99em) 50vw, 34vw" width="960" height="1200" alt="" loading="lazy" decoding="async"></picture>
+        <li class="dn-tile dn-tile--3" data-dn-tags="dinner">
+          <picture class="dn-tile__photo"><source media="(max-width: 47.99em)" srcset="img/gold-n.webp"><img src="img/gold-p.webp" srcset="img/gold-ps.webp 480w, img/gold-p.webp 960w" sizes="34vw" width="960" height="1200" alt="" loading="lazy" decoding="async"></picture>
           <div class="dn-tile__words">
-            <h3 class="dn-tile__name"><a href="ilvarne.html" data-dn-keep>Ilvarne</a></h3>
+            <h3 class="dn-tile__name"><a href="ilvarne.html" data-dn-keep><img class="dn-mark" src="img/logos/ilvarne.svg" alt="Ilvarne" width="432" height="100"></a></h3>
             <p class="dn-tile__facts"><span>Modern European</span><span>Tue to Sun, 19:00 to 23:00</span></p>
             <p class="dn-tile__links"><a href="files/ilvarne-food-menu.pdf" target="_blank" rel="noopener">Menu<span class="dn-sr"> Ilvarne, menu, PDF, opens in a new tab</span></a><a href="#book" data-dn-book="2">Book<span class="dn-sr"> at Ilvarne</span></a></p>
           </div>
         </li>
-        <li class="dn-tile dn-tile--4">
-          <picture class="dn-tile__photo"><source media="(max-width: 47.99em)" srcset="img/counter-ws.webp 780w, img/counter-w.webp 1440w" sizes="100vw"><img src="img/counter-p.webp" srcset="img/counter-ps.webp 480w, img/counter-p.webp 960w" sizes="(max-width: 47.99em) 100vw, 34vw" width="960" height="1200" alt="" loading="lazy" decoding="async"></picture>
+        <li class="dn-tile dn-tile--4" data-dn-tags="dinner">
+          <picture class="dn-tile__photo"><source media="(max-width: 47.99em)" srcset="img/counter-n.webp"><img src="img/counter-p.webp" srcset="img/counter-ps.webp 480w, img/counter-p.webp 960w" sizes="34vw" width="960" height="1200" alt="" loading="lazy" decoding="async"></picture>
           <div class="dn-tile__words">
-            <h3 class="dn-tile__name"><a href="tsukihane.html" data-dn-keep><img class="dn-mark" src="img/logos/tsukihane.svg" alt="Tsukihane" width="461" height="100"></a></h3>
+            <h3 class="dn-tile__name"><a href="tsukihane.html" data-dn-keep><img class="dn-mark" src="img/logos/tsukihane.svg" alt="Tsukihane" width="460" height="100"></a></h3>
             <p class="dn-tile__facts"><span>Japanese</span><span>Tue to Sun, 18:30 to 23:30</span></p>
             <p class="dn-tile__links"><a href="files/tsukihane-food-menu.pdf" target="_blank" rel="noopener">Menu<span class="dn-sr"> Tsukihane, menu, PDF, opens in a new tab</span></a><a href="#book" data-dn-book="3">Book<span class="dn-sr"> at Tsukihane</span></a></p>
           </div>
         </li>
-        <li class="dn-tile dn-tile--5">
-          <picture class="dn-tile__photo"><img src="img/fire-p.webp" srcset="img/fire-ps.webp 480w, img/fire-p.webp 960w" sizes="(max-width: 47.99em) 50vw, 34vw" width="960" height="1200" alt="" loading="lazy" decoding="async"></picture>
+        <li class="dn-tile dn-tile--5" data-dn-tags="water dinner late">
+          <picture class="dn-tile__photo"><source media="(max-width: 47.99em)" srcset="img/fire-n.webp"><img src="img/fire-p.webp" srcset="img/fire-ps.webp 480w, img/fire-p.webp 960w" sizes="34vw" width="960" height="1200" alt="" loading="lazy" decoding="async"></picture>
           <div class="dn-tile__words">
-            <h3 class="dn-tile__name"><a href="cinderhall.html" data-dn-keep><img class="dn-mark" src="img/logos/cinderhall.svg" alt="Cinderhall" width="283" height="100"></a></h3>
+            <h3 class="dn-tile__name"><a href="cinderhall.html" data-dn-keep><img class="dn-mark" src="img/logos/cinderhall.svg" alt="Cinderhall" width="279" height="100"></a></h3>
             <p class="dn-tile__facts"><span>Wood-fire grill</span><span>18:00 to 00:00</span></p>
             <p class="dn-tile__links"><a href="files/cinderhall-food-menu.pdf" target="_blank" rel="noopener">Menu<span class="dn-sr"> Cinderhall, menu, PDF, opens in a new tab</span></a><a href="#book" data-dn-book="4">Book<span class="dn-sr"> at Cinderhall</span></a></p>
           </div>
         </li>
-        <li class="dn-tile dn-tile--6">
-          <picture class="dn-tile__photo"><img src="img/levant-p.webp" srcset="img/levant-ps.webp 480w, img/levant-p.webp 960w" sizes="(max-width: 47.99em) 50vw, 34vw" width="960" height="1200" alt="" loading="lazy" decoding="async"></picture>
+        <li class="dn-tile dn-tile--6" data-dn-tags="lunch dinner late">
+          <picture class="dn-tile__photo"><source media="(max-width: 47.99em)" srcset="img/levant-n.webp"><img src="img/levant-p.webp" srcset="img/levant-ps.webp 480w, img/levant-p.webp 960w" sizes="34vw" width="960" height="1200" alt="" loading="lazy" decoding="async"></picture>
           <div class="dn-tile__words">
-            <h3 class="dn-tile__name"><a href="dar-loulwan.html" data-dn-keep>Dar Loulwan</a></h3>
+            <h3 class="dn-tile__name"><a href="dar-loulwan.html" data-dn-keep><img class="dn-mark" src="img/logos/dar-loulwan.svg" alt="Dar Loulwan" width="471" height="100"></a></h3>
             <p class="dn-tile__facts"><span>Levantine</span><span>12:30 to 00:00</span></p>
             <p class="dn-tile__links"><a href="files/dar-loulwan-food-menu.pdf" target="_blank" rel="noopener">Menu<span class="dn-sr"> Dar Loulwan, menu, PDF, opens in a new tab</span></a><a href="#book" data-dn-book="5">Book<span class="dn-sr"> at Dar Loulwan</span></a></p>
           </div>
         </li>
-        <li class="dn-tile dn-tile--7">
-          <picture class="dn-tile__photo"><img src="img/garden-w.webp" srcset="img/garden-ws.webp 780w, img/garden-w.webp 1440w" sizes="(max-width: 47.99em) 100vw, 67vw" width="1440" height="960" alt="" loading="lazy" decoding="async"></picture>
+        <li class="dn-tile dn-tile--7" data-dn-tags="water dinner">
+          <picture class="dn-tile__photo"><source media="(max-width: 47.99em)" srcset="img/garden-n.webp"><img src="img/garden-w.webp" srcset="img/garden-ws.webp 780w, img/garden-w.webp 1440w" sizes="67vw" width="1440" height="960" alt="" loading="lazy" decoding="async"></picture>
           <div class="dn-tile__words">
-            <h3 class="dn-tile__name"><a href="olmeraie.html" data-dn-keep>Olmeraie</a></h3>
+            <h3 class="dn-tile__name"><a href="olmeraie.html" data-dn-keep><img class="dn-mark" src="img/logos/olmeraie.svg" alt="Olmeraie" width="433" height="100"></a></h3>
             <p class="dn-tile__facts"><span>Mediterranean</span><span>17:00 to 23:30</span></p>
             <p class="dn-tile__links"><a href="files/olmeraie-food-menu.pdf" target="_blank" rel="noopener">Menu<span class="dn-sr"> Olmeraie, menu, PDF, opens in a new tab</span></a><a href="#book" data-dn-book="6">Book<span class="dn-sr"> at Olmeraie</span></a></p>
           </div>
         </li>
-        <li class="dn-tile dn-tile--8">
-          <picture class="dn-tile__photo"><source media="(max-width: 47.99em)" srcset="img/brasserie-ps.webp 480w, img/brasserie-p.webp 960w" sizes="50vw"><img src="img/brasserie-w.webp" srcset="img/brasserie-ws.webp 780w, img/brasserie-w.webp 1440w" sizes="(max-width: 47.99em) 50vw, 50vw" width="1440" height="960" alt="" loading="lazy" decoding="async"></picture>
+        <li class="dn-tile dn-tile--8" data-dn-tags="lunch dinner">
+          <picture class="dn-tile__photo"><source media="(max-width: 47.99em)" srcset="img/brasserie-n.webp"><img src="img/brasserie-w.webp" srcset="img/brasserie-ws.webp 780w, img/brasserie-w.webp 1440w" sizes="50vw" width="1440" height="960" alt="" loading="lazy" decoding="async"></picture>
           <div class="dn-tile__words">
-            <h3 class="dn-tile__name"><a href="brasserie-tessier.html" data-dn-keep>Brasserie Tessier</a></h3>
+            <h3 class="dn-tile__name"><a href="brasserie-tessier.html" data-dn-keep><img class="dn-mark" src="img/logos/brasserie-tessier.svg" alt="Brasserie Tessier" width="278" height="100"></a></h3>
             <p class="dn-tile__facts"><span>All-day dining</span><span>07:00 to 23:00</span></p>
             <p class="dn-tile__links"><a href="files/brasserie-tessier-food-menu.pdf" target="_blank" rel="noopener">Menu<span class="dn-sr"> Brasserie Tessier, menu, PDF, opens in a new tab</span></a><a href="#book" data-dn-book="7">Book<span class="dn-sr"> at Brasserie Tessier</span></a></p>
           </div>
         </li>
-        <li class="dn-tile dn-tile--9">
-          <picture class="dn-tile__photo"><source media="(max-width: 47.99em)" srcset="img/lounge-ps.webp 480w, img/lounge-p.webp 960w" sizes="50vw"><img src="img/lounge-w.webp" srcset="img/lounge-ws.webp 780w, img/lounge-w.webp 1440w" sizes="(max-width: 47.99em) 50vw, 50vw" width="1440" height="960" alt="" loading="lazy" decoding="async"></picture>
+        <li class="dn-tile dn-tile--9" data-dn-tags="late">
+          <picture class="dn-tile__photo"><source media="(max-width: 47.99em)" srcset="img/lounge-n.webp"><img src="img/lounge-w.webp" srcset="img/lounge-ws.webp 780w, img/lounge-w.webp 1440w" sizes="50vw" width="1440" height="960" alt="" loading="lazy" decoding="async"></picture>
           <div class="dn-tile__words">
-            <h3 class="dn-tile__name"><a href="the-halden-room.html" data-dn-keep>The Halden Room</a></h3>
+            <h3 class="dn-tile__name"><a href="the-halden-room.html" data-dn-keep><img class="dn-mark" src="img/logos/the-halden-room.svg" alt="The Halden Room" width="399" height="100"></a></h3>
             <p class="dn-tile__facts"><span>Lounge and light plates</span><span>17:00 to 01:00</span></p>
             <p class="dn-tile__links"><a href="files/the-halden-room-food-menu.pdf" target="_blank" rel="noopener">Menu<span class="dn-sr"> The Halden Room, menu, PDF, opens in a new tab</span></a><a href="#book" data-dn-book="8">Book<span class="dn-sr"> at The Halden Room</span></a></p>
           </div>
@@ -224,7 +235,7 @@
   <footer class="dn-foot">
     <div class="dn-foot__top">
       <p class="dn-foot__line">See you at the table</p>
-      <a class="dn-button" href="#book" data-dn-open>Book a table</a>
+      <a class="dn-button dn-foot__book" href="#book" data-dn-open>Book a table</a>
     </div>
     <div class="dn-foot__cols">
       <nav class="dn-foot__outlets" aria-labelledby="dn-foot-r">
@@ -247,7 +258,7 @@
     <a class="dn-tabs__link" href="index.html" aria-current="page" data-dn-keep>Dining</a>
     <a class="dn-tabs__link" href="offers.html" data-dn-keep>Offers</a>
     <a class="dn-tabs__link" href="contact.html" data-dn-keep>Contact</a>
-    <a class="dn-button dn-tabs__book" href="#book" data-dn-open>Book a table</a>
+    <a class="dn-button dn-tabs__book" href="#book" data-dn-open="keep" data-dn-send>Book a table</a>
   </nav>
 
   <dialog class="dn-panel" aria-labelledby="dn-panel-title" data-dn-panel>
@@ -257,6 +268,6 @@
     </div>
   </dialog>
   <p class="dn-toast" role="status" data-dn-toast data-book="This is a preview. The booking link is added once your booking platform is known." data-map="This is a preview. The real address will open the map." data-link="This is a preview. Your own page will be linked here."></p>
-  <script type="application/json" id="dn-data">{"fixed":-1,"hold":false,"list":[{"id":"sea","name":"Velmara","food":"Seafood","line":"Candlelit tables on the deck, a few steps above the sea.","time":"18:00 to 00:00","hours":"18:00 to 00:00","open":"18:00","close":"00:00","off":[],"logo":"velmara.svg","slug":"velmara","url":"velmara.html","logoWidth":"340"},{"id":"grand","name":"Maison Orlenne","food":"French","line":"White linen, silver candlesticks and the long way through dinner.","time":"19:00 to 23:30","hours":"19:00 to 23:30","open":"19:00","close":"23:30","off":[],"logo":"","slug":"maison-orlenne","url":"maison-orlenne.html","logoWidth":0},{"id":"gold","name":"Ilvarne","food":"Modern European","line":"Seven courses in a small room lined with gold.","time":"19:00 to 23:00","hours":"Tue to Sun, 19:00 to 23:00","open":"19:00","close":"23:00","off":[1],"logo":"","slug":"ilvarne","url":"ilvarne.html","logoWidth":0},{"id":"counter","name":"Tsukihane","food":"Japanese","line":"Ten seats at the counter, and the chef on the other side.","time":"18:30 to 23:30","hours":"Tue to Sun, 18:30 to 23:30","open":"18:30","close":"23:30","off":[1],"logo":"tsukihane.svg","slug":"tsukihane","url":"tsukihane.html","logoWidth":"461"},{"id":"fire","name":"Cinderhall","food":"Wood-fire grill","line":"Prime cuts over oak embers, carved at the table.","time":"18:00 to 00:00","hours":"18:00 to 00:00","open":"18:00","close":"00:00","off":[],"logo":"cinderhall.svg","slug":"cinderhall","url":"cinderhall.html","logoWidth":"283"},{"id":"levant","name":"Dar Loulwan","food":"Levantine","line":"Charcoal, warm bread and a table made for sharing.","time":"12:30 to 00:00","hours":"12:30 to 00:00","open":"12:30","close":"00:00","off":[],"logo":"","slug":"dar-loulwan","url":"dar-loulwan.html","logoWidth":0},{"id":"garden","name":"Olmeraie","food":"Mediterranean","line":"Dinner under the old tree, with lanterns in its branches.","time":"17:00 to 23:30","hours":"17:00 to 23:30","open":"17:00","close":"23:30","off":[],"logo":"","slug":"olmeraie","url":"olmeraie.html","logoWidth":0},{"id":"brasserie","name":"Brasserie Tessier","food":"All-day dining","line":"Morning light, long lunches and an unhurried supper.","time":"07:00 to 23:00","hours":"07:00 to 23:00","open":"07:00","close":"23:00","off":[],"logo":"","slug":"brasserie-tessier","url":"brasserie-tessier.html","logoWidth":0},{"id":"lounge","name":"The Halden Room","food":"Lounge and light plates","line":"Leather, firelight and one more hour together.","time":"17:00 to 01:00","hours":"17:00 to 01:00","open":"17:00","close":"01:00","off":[],"logo":"","slug":"the-halden-room","url":"the-halden-room.html","logoWidth":0}],"all":{"h":"Dine by the water","s":"Nine restaurants on the Dubai waterfront"},"today":"Today","choose":"Choose a restaurant","any":"Any time","img":"img/"}</script>
+  <script type="application/json" id="dn-data">{"fixed":-1,"hold":false,"list":[{"id":"sea","name":"Velmara","food":"Seafood","line":"Candlelit tables on the deck, a few steps above the sea.","time":"18:00 to 00:00","hours":"18:00 to 00:00","open":"18:00","close":"00:00","off":[],"logo":"velmara.svg","slug":"velmara","url":"velmara.html","tags":["water","dinner","late"],"logoWidth":"332"},{"id":"grand","name":"Maison Orlenne","food":"French","line":"White linen, silver candlesticks and the long way through dinner.","time":"19:00 to 23:30","hours":"19:00 to 23:30","open":"19:00","close":"23:30","off":[],"logo":"maison-orlenne.svg","slug":"maison-orlenne","url":"maison-orlenne.html","tags":["dinner"],"logoWidth":"423"},{"id":"gold","name":"Ilvarne","food":"Modern European","line":"Seven courses in a small room lined with gold.","time":"19:00 to 23:00","hours":"Tue to Sun, 19:00 to 23:00","open":"19:00","close":"23:00","off":[1],"logo":"ilvarne.svg","slug":"ilvarne","url":"ilvarne.html","tags":["dinner"],"logoWidth":"432"},{"id":"counter","name":"Tsukihane","food":"Japanese","line":"Ten seats at the counter, and the chef on the other side.","time":"18:30 to 23:30","hours":"Tue to Sun, 18:30 to 23:30","open":"18:30","close":"23:30","off":[1],"logo":"tsukihane.svg","slug":"tsukihane","url":"tsukihane.html","tags":["dinner"],"logoWidth":"460"},{"id":"fire","name":"Cinderhall","food":"Wood-fire grill","line":"Prime cuts over oak embers, carved at the table.","time":"18:00 to 00:00","hours":"18:00 to 00:00","open":"18:00","close":"00:00","off":[],"logo":"cinderhall.svg","slug":"cinderhall","url":"cinderhall.html","tags":["water","dinner","late"],"logoWidth":"279"},{"id":"levant","name":"Dar Loulwan","food":"Levantine","line":"Charcoal, warm bread and a table made for sharing.","time":"12:30 to 00:00","hours":"12:30 to 00:00","open":"12:30","close":"00:00","off":[],"logo":"dar-loulwan.svg","slug":"dar-loulwan","url":"dar-loulwan.html","tags":["lunch","dinner","late"],"logoWidth":"471"},{"id":"garden","name":"Olmeraie","food":"Mediterranean","line":"Dinner under the old tree, with lanterns in its branches.","time":"17:00 to 23:30","hours":"17:00 to 23:30","open":"17:00","close":"23:30","off":[],"logo":"olmeraie.svg","slug":"olmeraie","url":"olmeraie.html","tags":["water","dinner"],"logoWidth":"433"},{"id":"brasserie","name":"Brasserie Tessier","food":"All-day dining","line":"Morning light, long lunches and an unhurried supper.","time":"07:00 to 23:00","hours":"07:00 to 23:00","open":"07:00","close":"23:00","off":[],"logo":"brasserie-tessier.svg","slug":"brasserie-tessier","url":"brasserie-tessier.html","tags":["lunch","dinner"],"logoWidth":"278"},{"id":"lounge","name":"The Halden Room","food":"Lounge and light plates","line":"Leather, firelight and one more hour together.","time":"17:00 to 01:00","hours":"17:00 to 01:00","open":"17:00","close":"01:00","off":[],"logo":"the-halden-room.svg","slug":"the-halden-room","url":"the-halden-room.html","tags":["late"],"logoWidth":"399"}],"all":{"h":"Dine by the water","s":"Nine restaurants on the Dubai waterfront"},"today":"Today","choose":"Choose a restaurant","any":"Any time","img":"img/","book":"Book a table","bookOffer":"Book this offer"}</script>
 </body>
 </html>

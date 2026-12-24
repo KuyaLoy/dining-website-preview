@@ -1,5 +1,5 @@
 /* 1. photos that melt into each other 2. the restaurant list 3. swipe and names on the phone 4. booking bar and sheet 5. preview notes
-   6. booking bar under the menu 7. date, time and guests stay chosen on the next page 8. gallery 9. contact form.
+   6. one slim bar after the first screen, and the filter 7. date, time and guests stay chosen on the next page 8. gallery 9. contact form.
    Without JavaScript the page shows the city photo and a plain booking form. */
 (function () {
   var root = document.documentElement, $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return [].slice.call(document.querySelectorAll(s)); };
@@ -11,6 +11,7 @@
   var fixed = data.fixed; /* on an outlet page: its own place in the list */
   var hold = data.hold; /* every page but the main one: the photo stays, only the booking follows the choice */
   var shown = fixed, chosen = fixed, ticket = 0, cache = {}, way = 1;
+  var offer = null, wish = ''; /* the offer being booked; the day the guest chose, empty until then */
   var time = $('#dn-time'), guests = $('[data-dn-guests]'), asked = new URLSearchParams(window.location.search);
 
   /* 1. Photos */
@@ -69,23 +70,65 @@
     pick.textContent = i < 0 ? data.choose : data.list[i].name;
     options.forEach(function (o, n) { o.setAttribute('aria-selected', n === i); });
     if (i >= 0) error('');
-    hours(); openDay();
-    show(i, x);
+    if (offer && offer.i !== i) setOffer(null);
+    openDay(true);
+    turns(i); show(i, x);
   }
-  /* The time list holds only the hours of the chosen restaurant, up to half an hour before it closes */
-  function hours() {
-    var r = data.list[chosen] || { open: '07:00', close: '01:00' }, mins = function (x) { return +x.slice(0, 2) * 60 + +x.slice(3); }, from = mins(r.open), end = mins(r.close), keep = time.value;
+  /* The time list holds only the hours of the chosen restaurant, up to half an hour before it closes. Today: from half an hour ahead, Dubai time. An offer: its own hours. */
+  function mins(x) { return +x.slice(0, 2) * 60 + +x.slice(3); }
+  function free(day, o) {
+    var r = data.list[chosen] || { open: '07:00', close: '01:00', off: [] }, from = mins(r.open), end = mins(r.close), wd = weekday(day), out = [];
+    if (r.off.indexOf(wd) >= 0 || (o && o.days && o.days.indexOf(wd) < 0) || (o && o.last && day > o.last)) return out;
     if (end <= from) end += 1440;
+    if (o && o.time) { from = Math.max(from, mins(o.time)); end = Math.min(end, Math.max(mins(o.until), from + 1)); }
+    var soon = day === today() ? now().minutes + 30 : 0;
+    for (var m = from; m < end; m += 30) if (m >= soon) out.push(('0' + Math.floor(m / 60) % 24).slice(-2) + ':' + (m % 60 ? '30' : '00'));
+    return out;
+  }
+  /* an hour that was chosen stays when the new day has it */
+  function again(x) { if (x && [].some.call(time.options, function (o) { return o.value === x; })) time.value = x; }
+  function hours() {
+    var keep = time.value;
     time.length = 1;
-    for (var m = from; m < end; m += 30) time.add(new Option(('0' + Math.floor(m / 60) % 24).slice(-2) + ':' + (m % 60 ? '30' : '00')));
+    free(date.value || today(), offer).forEach(function (x) { time.add(new Option(x)); });
     time.value = keep; if (time.selectedIndex < 0) time.selectedIndex = 0;
   }
-  function openDay() {
-    var r = data.list[chosen], day = new Date((date.value || today()) + 'T12:00').getDay();
-    if (!r || guests.value === 'many' || r.off.indexOf(day) < 0) return true;
-    error(form.dataset.dnNeedOpen.replace('{name}', r.name), date); return false;
+  /* fresh: the restaurant or the offer has just changed. Then the search starts again at the guest's own day, or at today: a day the page filled in for the last choice never stays. */
+  function openDay(fresh) {
+    var had = time.value;
+    if (fresh) { date.value = wish || today(); dateText(); hours(); }
+    var r = data.list[chosen], day = date.value || today(), form_ = form.dataset, wd = weekday(day);
+    if (guests.value === 'many' || day < today()) return true;
+    if (free(day, offer).length) return true;
+    var closed = !!r && r.off.indexOf(wd) >= 0, next = nextDay(offer, day);
+    var full = day === today() && !closed && !(offer && ((offer.days && offer.days.indexOf(wd) < 0) || (offer.last && day > offer.last)));
+    var say = function (text) { return text.replace('{name}', offer ? offer.name : r ? r.name : '').replace('{when}', offer ? offer.when : ''); };
+    if (offer && (!next || (!fresh && !full))) { error(say(next ? form_.dnOnlyFor : form_.dnEnded), date); return false; }
+    if (!offer && closed && wish) { error(say(form_.dnNeedOpen), date); return false; }
+    /* the next day that fits, said in one line; only an offer's own first day needs no line */
+    date.value = next; dateText(); hours(); again(had);
+    error(offer && fresh && !wish ? '' : say(offer ? form_.dnMovedOffer : closed ? form_.dnMovedClosed : r ? form_.dnMoved : form_.dnMovedAll).replace('{day}', dayText(next)));
+    return 'moved';
   }
+  function nextDay(o, from) { for (var d = from || today(), n = 0; n < 15; n++, d = addDay(d)) if (free(d, o).length) return d; return ''; }
+  /* An offer in the bar and in the sheet: its name, its days and hours, and a button that says so */
+  function setOffer(o) {
+    offer = o;
+    $('[data-dn-r]').hidden = !!o; $('[data-dn-offer]').hidden = !o; $('[data-dn-offer]').textContent = o ? o.name : '';
+    $('#dn-panel-title').textContent = o ? o.name : data.book;
+    date.max = o && o.last || '';
+    label(); error(''); openDay(true);
+    if (o && !time.value && time.options[1]) time.selectedIndex = 1;
+  }
+  function label() { $$('[data-dn-send]').forEach(function (b) { b.textContent = offer && !(below && b === tab) ? data.bookOffer : data.book; }); }
+  /* The Offers page opens with its dinner. On the phone the fixed button books that dinner while its photo is in sight; further down it books any table. */
+  var tab = $('.dn-tabs__book'), below = false;
+  function lead() { var o = data.offer; choose(o.i); setOffer({ i: o.i, name: o.name, when: o.when, days: o.days.split(',').map(Number), time: o.time, until: o.until, last: o.last }); }
+  if (data.offer && window.IntersectionObserver) new IntersectionObserver(function (e) { below = !e[e.length - 1].isIntersecting; tab.dataset.dnOpen = below ? '' : 'keep'; label(); }, { rootMargin: '-140px 0px -140px' }).observe(stage);
   select.addEventListener('change', function () { choose(select.value === '' ? -1 : +select.value); });
+  /* On a wide screen: one restaurant back or on, once a room is open */
+  function turns(i) { var t = $('[data-dn-turns]'); if (!t) return; t.hidden = i < 0; $$('[data-dn-turn]').forEach(function (b) { var n = i + +b.dataset.dnTurn; b.setAttribute('aria-disabled', n < 0 || n >= data.list.length); }); }
+  $$('[data-dn-turn]').forEach(function (b) { b.addEventListener('click', function () { var n = chosen + +b.dataset.dnTurn; if (n >= 0 && n < data.list.length) choose(n, '50%'); }); });
 
   /* 2. The list on the photo: arrows, letters, Enter and Escape work, and a pointer over a name shows its room */
   var active = -1, typed = '', typing;
@@ -101,7 +144,7 @@
   function close(keep) {
     if (list.hidden) return;
     list.hidden = true; pick.setAttribute('aria-expanded', 'false'); stage.classList.remove('is-picking');
-    if (keep && active >= 0) choose(active); else show(chosen);
+    if (keep && active >= 0) { if (offer) setOffer(null); choose(active); } else show(chosen);
     pick.removeAttribute('aria-activedescendant');
   }
   pick.addEventListener('click', function () { if (list.hidden) open(); else close(false); });
@@ -182,15 +225,18 @@
     out.textContent = text;
     [pick, select, date].forEach(function (f) { if (f === field) { f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', out.id); } else { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); } });
   }
-  function iso(d) { return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); }
-  function today() { return iso(new Date()); }
+  /* day and time in Dubai, wherever the guest is: four hours ahead of UTC, all year */
+  function now() { var d = new Date(Date.now() + 144e5); return { day: d.toISOString().slice(0, 10), minutes: d.getUTCHours() * 60 + d.getUTCMinutes() }; }
+  function today() { return now().day; }
+  function weekday(v) { return new Date(v + 'T12:00Z').getUTCDay(); }
+  function addDay(v) { return new Date(+new Date(v + 'T12:00Z') + 864e5).toISOString().slice(0, 10); }
   function dayText(v) { return new Date(v + 'T12:00').toLocaleDateString(root.lang === 'ar' ? 'ar-AE-u-nu-latn' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' }); }
   function dateText() {
-    var now = today(); date.min = now;
-    $('[data-dn-shown]').textContent = !date.value || date.value === now ? data.today : dayText(date.value);
+    var first = today(); date.min = first;
+    $('[data-dn-shown]').textContent = !date.value || date.value === first ? data.today : dayText(date.value);
   }
   date.value = today(); dateText();
-  date.addEventListener('input', function () { dateText(); error(''); openDay(); });
+  date.addEventListener('input', function () { wish = date.value; dateText(); error(''); hours(); openDay(); });
   guests.addEventListener('change', function () { error(''); openDay(); });
   date.addEventListener('click', function () { try { date.showPicker(); } catch (e) {} });
   form.addEventListener('submit', function (e) { e.preventDefault(); go(); });
@@ -198,30 +244,32 @@
     var many = guests.value === 'many'; /* large groups: the events team */
     if (!many && chosen < 0) { var field = wide.matches ? pick : select; error(form.dataset.dnNeedRestaurant, field); field.focus(); return; }
     if (date.value && date.value < today()) { error(form.dataset.dnNeedDate, date); date.focus(); return; }
-    if (!openDay()) { date.focus(); return; }
+    hours(); if (openDay() !== true) { date.focus(); return; }
     error('');
     if (!many) { toast('book'); return; }
     if (group) { if (panel.open) panel.close(); group(true); return; }
-    var q = choices(); q.set('date', date.value || today()); if (chosen >= 0) q.set('r', chosen);
+    var q = choices(); q.set('date', date.value || today()); if (chosen >= 0) q.set('r', chosen); if (offer) q.set('offer', offer.name);
     window.location.href = 'contact.html?' + q + '#inquiry';
   }
-  /* Every Book button: on the phone the sheet opens, filled in and still open to change. On a wide screen the bar is always in sight, so it goes straight on. */
+  /* Every Book button fills in the restaurant (and the offer) and asks for the day: in the sheet on the phone, in the bar on a wide screen. Only the green button goes on. */
   function ask(i, a) {
-    if (i >= 0) choose(i);
-    if (a && a.dataset.dnDays) { /* an offer with its own days: the next one that fits, unless the chosen day does */
-      var d = new Date(today() + 'T12:00'), days = a.dataset.dnDays.split(',').map(Number);
-      while (days.indexOf(d.getDay()) < 0) d.setDate(d.getDate() + 1);
-      if (!date.value || days.indexOf(new Date(date.value + 'T12:00').getDay()) < 0) { date.value = iso(d); dateText(); error(''); }
-    }
-    if (a && a.dataset.dnTime && !(time.value >= a.dataset.dnTime && time.value < a.dataset.dnUntil)) time.value = a.dataset.dnTime; /* and its hour */
+    var had = time.value;
+    if (a && a.dataset.dnTitle) {
+      choose(i);
+      setOffer({ i: i, name: a.dataset.dnTitle, when: a.dataset.dnWhen, days: a.dataset.dnDays ? a.dataset.dnDays.split(',').map(Number) : null, time: a.dataset.dnTime, until: a.dataset.dnUntil });
+    } else if (i >= 0) { if (offer) setOffer(null); choose(i); }
+    again(had);
     if (!wide.matches) { panel.appendChild(form); panel.showModal(); return; }
-    if (chosen >= 0) go(); else { pick.focus({ preventScroll: true }); open(); }
+    if (chosen < 0) { pick.focus({ preventScroll: true }); open(); return; }
+    follow(); /* the bar must be in its place before the day gets the focus */
+    form.classList.remove('is-filled'); void form.offsetWidth; form.classList.add('is-filled'); /* the filled-in restaurant lights up once */
+    date.focus({ preventScroll: true }); try { date.showPicker(); } catch (e) {}
   }
-  $$('[data-dn-open]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); ask(-1); }); });
+  $$('[data-dn-open]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); if (offer && a.dataset.dnOpen !== 'keep') { if (data.offer) choose(-1); else setOffer(null); } ask(-1); }); });
   $$('[data-dn-book]').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); ask(+a.dataset.dnBook, a); }); });
   $('[data-dn-close]').addEventListener('click', function () { panel.close(); });
   panel.addEventListener('click', function (e) { if (e.target === panel) panel.close(); });
-  panel.addEventListener('close', function () { bar.appendChild(form); error(''); toast(''); });
+  panel.addEventListener('close', function () { bar.appendChild(form); toast(''); if (data.offer) lead(); else if (offer) setOffer(null); error(''); });
   wide.addEventListener('change', function () { if (panel.open) panel.close(); layout(); });
   tall.addEventListener('change', function () { if (hold) return; var i = shown; shown = null; show(i); });
   layout();
@@ -237,26 +285,36 @@
   }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toast(''); });
 
-  /* 6. The bar leaves the photo and stays under the menu (wide screens only; the phone has its fixed button) */
-  var head = $('.dn-header'), waiting = false;
+  /* 6. Wide screens: after the first screen one slim bar stays (logo and booking). The menu comes back above it when the page goes up. */
+  var head = $('.dn-header'), waiting = false, lastY = window.scrollY, quiet = 0;
+  function up(on) { root.classList.toggle('dn-up', on); }
   function follow() {
     waiting = false;
-    var past = wide.matches && (stage.hasAttribute('data-dn-low') || stage.getBoundingClientRect().bottom < head.offsetHeight + 92);
-    if (past !== stage.classList.contains('is-past')) { if (!past) close(false); stage.classList.toggle('is-past', past); }
+    var y = window.scrollY, past = wide.matches && stage.getBoundingClientRect().bottom < head.offsetHeight + 92;
+    if (past !== stage.classList.contains('is-past')) { if (!past) close(false); stage.classList.toggle('is-past', past); root.classList.toggle('dn-past', past); up(false); }
+    else if (past && Math.abs(y - lastY) > 6) up(y < lastY && performance.now() > quiet);
+    if (Math.abs(y - lastY) > 6) lastY = y;
   }
+  /* a jump inside the page or a step with the Tab key is not the reader going up */
+  function hush() { quiet = performance.now() + 500; }
+  document.addEventListener('click', function (e) { if (e.target.closest('a[href*="#"]')) hush(); }, true);
+  document.addEventListener('keydown', function (e) { if (e.key === 'Tab') hush(); }, true);
+  head.addEventListener('focusin', function () { if (stage.classList.contains('is-past')) up(true); });
   window.addEventListener('scroll', function () { if (!waiting) { waiting = true; window.requestAnimationFrame(follow); } }, { passive: true });
   window.addEventListener('resize', follow);
   follow();
 
   /* 7. The choices travel in the link itself, nothing is stored */
-  if (/^\d{4}-\d\d-\d\d$/.test(asked.get('date') || '') && asked.get('date') >= today()) { date.value = asked.get('date'); dateText(); }
+  if (/^\d{4}-\d\d-\d\d$/.test(asked.get('date') || '') && asked.get('date') >= today()) { date.value = wish = asked.get('date'); dateText(); }
   if (fixed < 0 && data.list[asked.get('r')]) choose(+asked.get('r'));
+  if (data.offer) lead(); else hours();
   [[time, 'time'], [guests, 'guests']].forEach(function (p) { var v = asked.get(p[1]); if (v && [].some.call(p[0].options, function (o) { return o.value === v; })) p[0].value = v; });
-  error(''); openDay();
+  if (!data.offer) { error(''); openDay(); }
+  turns(chosen);
   function choices() {
     var q = new URLSearchParams();
-    if (date.value && date.value !== today()) q.set('date', date.value);
-    if (time.value) q.set('time', time.value);
+    if (wish && wish !== today()) q.set('date', wish); /* a day the page filled in itself stays here */
+    if (time.value && !offer) q.set('time', time.value);
     if (guests.value !== '2') q.set('guests', guests.value);
     return q;
   }
@@ -268,6 +326,20 @@
     if (a.dataset.dnKeep === 'all' && fixed < 0 && chosen >= 0) q.set('r', chosen);
     q = q.toString(); a.href = to[0].split('?')[0] + (q ? '?' + q : '') + (to[1] ? '#' + to[1] : '');
   });
+
+  /* The filter under "Nine restaurants": words from the page, tags from each tile. Without script all nine show. */
+  var filter = $('[data-dn-filter]');
+  if (filter) {
+    var tiles = $$('[data-dn-tags]'), tagged = $$('[data-dn-tag]'), found = $('[data-dn-found]');
+    filter.hidden = false;
+    tagged.forEach(function (b) { b.addEventListener('click', function () {
+      var tag = b.dataset.dnTag, n = 0;
+      tagged.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      tiles.forEach(function (li) { var on = !tag || (' ' + li.dataset.dnTags + ' ').indexOf(' ' + tag + ' ') >= 0; li.hidden = !on; if (on) n++; });
+      var ul = $('[data-dn-tiles]'); ul.classList.toggle('is-filtered', !!tag); ul.classList.toggle('is-thirds', !!tag && n % 3 === 0);
+      found.textContent = n + ' ' + (n === 1 ? found.dataset.one : found.dataset.many);
+    }); });
+  }
 
   /* 8. Gallery: swipe, arrow keys or the two buttons */
   var track = $('[data-dn-track]');
@@ -306,6 +378,7 @@
       if (r) lines.push(w.restaurant + ': ' + r.name);
       if (here || asked.has('date')) lines.push(w.date + ': ' + dayText(date.value || today()));
       if (time.value) lines.push(w.time + ': ' + time.value);
+      if (!here && asked.get('offer')) lines.push(w.offer + ': ' + asked.get('offer').slice(0, 80));
       var text = lines.concat(w.count + ': ').join('\n'), own = (last ? message.value.replace(last, '') : message.value).trim();
       who.value = 'events'; $('[data-dn-why]').textContent = w.why;
       message.value = (own ? own + '\n\n' : '') + text; last = text;

@@ -49,6 +49,13 @@
   font-display: swap;
   unicode-range: U+0600-06FF, U+0750-077F, U+0870-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC;
 }
+@font-face {
+  font-family: "Hanken Grotesk";
+  src: url("../fonts/hanken-grotesk-latin.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
 /* Fallbacks with the same letter widths, so nothing moves when the real fonts arrive */
 @font-face {
   font-family: "Tenor Fallback";
@@ -56,6 +63,14 @@
   size-adjust: 108.6%;
   ascent-override: 85%;
   descent-override: 23%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Hanken Fallback";
+  src: local("Arial");
+  size-adjust: 101.3%;
+  ascent-override: 98.8%;
+  descent-override: 29.9%;
   line-gap-override: 0%;
 }
 @font-face {
@@ -84,10 +99,14 @@
   --dn-line: rgb(20 33 31 / 0.2);
   --dn-line-dark: rgb(255 255 255 / 0.2);
   --dn-soft-dark: #c4d0cd;
+  /* the ground of a page; each restaurant sets its own pair (build-r2/content-looks.js) */
+  --dn-ground: var(--dn-cream);
+  --dn-ground-2: var(--dn-white);
+  --dn-link: var(--dn-book);
 
   /* Fonts */
   --dn-font-display: "Tenor Sans", "Tenor Fallback", "Almarai", sans-serif;
-  --dn-font-body: "Almarai", "Almarai Fallback", sans-serif;
+  --dn-font-body: "Hanken Grotesk", "Hanken Fallback", "Almarai", sans-serif;
   --dn-size-title: clamp(2.375rem, 1.5rem + 3vw, 5rem);
   --dn-size-name: clamp(2.25rem, 1.5rem + 3.1vw, 4.5rem);
   --dn-size-lead: clamp(1.125rem, 1.02rem + 0.42vw, 1.5rem);
@@ -107,6 +126,7 @@
   /* Spacing */
   --dn-gutter: clamp(1.25rem, 4.6vw, 6rem);
   --dn-head: 3.75rem;
+  --dn-slim: 3.75rem;
   --dn-tabs: 4.25rem;
   --dn-band: clamp(4rem, 8vw, 8.5rem);
   --dn-gap: 2px;
@@ -122,6 +142,7 @@
 /* Arabic: its own heading font, larger text, open lines, no letter spacing and no capitals */
 :root:lang(ar) {
   --dn-font-display: "El Messiri", "Almarai", sans-serif;
+  --dn-font-body: "Almarai", "Almarai Fallback", sans-serif;
   --dn-size-title: clamp(2.75rem, 1.7rem + 3.7vw, 6rem);
   --dn-size-name: clamp(2.5rem, 1.6rem + 3.5vw, 5rem);
   --dn-size-list: clamp(1.375rem, 1rem + 1vw, 2.125rem);

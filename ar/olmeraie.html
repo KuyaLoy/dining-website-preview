@@ -43,7 +43,7 @@
     <div class="dn-lang" dir="ltr" role="group" aria-label="اللغة"><a class="dn-lang__item" href="../olmeraie.html" hreflang="en" data-dn-lang data-dn-keep="all"><span aria-hidden="true" lang="en">EN</span><span class="dn-sr" lang="en">English</span></a><span class="dn-lang__item" aria-current="true"><span aria-hidden="true" lang="ar">عربي</span><span class="dn-sr" lang="ar">العربية</span></span></div>
   </header>
 
-  <main id="main">
+  <main id="main" class="dn-look" style="--dn-ground: #dbe0c6; --dn-ground-2: #f6f7ec">
     <section class="dn-stage is-scene" data-dn-stage>
       <div class="dn-photos" data-dn-photos aria-hidden="true">
         <picture class="dn-photo is-first">
@@ -54,15 +54,16 @@
       <div class="dn-shade" aria-hidden="true"></div>
 
       <div class="dn-scene" data-dn-scene>
-        <h1 class="dn-scene__name">أولميريه</h1>
+        <h1 class="dn-scene__name"><img class="dn-mark" src="../img/logos/olmeraie-ar.svg" alt="أولميريه" width="283" height="100"></h1>
         <p class="dn-scene__line">عشاء تحت الشجرة العتيقة بين أضواء الفوانيس.</p>
         <p class="dn-scene__facts"><span>مطبخ متوسطي</span><span>من 17:00 إلى 23:30</span><a class="dn-scene__link" href="#menus">القوائم</a></p>
       </div>
 
       <div class="dn-booking" id="book" data-dn-booking>
-        <form class="dn-booking__form" novalidate aria-label="احجزوا طاولة" data-dn-need-restaurant="اختاروا مطعماً أولاً" data-dn-need-date="اختاروا تاريخ اليوم أو تاريخاً لاحقاً" data-dn-need-open="{name}: لا نستقبل الضيوف يوم الإثنين. اختاروا يوماً آخر.">
+        <a class="dn-logo dn-booking__logo" href="index.html" data-dn-keep aria-label="شعاركم هنا, المطاعم، الصفحة الرئيسية">شعاركم هنا</a>
+        <form class="dn-booking__form" novalidate aria-label="احجزوا طاولة" data-dn-need-restaurant="اختاروا مطعماً أولاً" data-dn-need-date="اختاروا تاريخ اليوم أو تاريخاً لاحقاً" data-dn-need-open="{name}: لا نستقبل الضيوف يوم الإثنين. اختاروا يوماً آخر." data-dn-moved="{name}: انتهى حجز اليوم. أصبح التاريخ {day}." data-dn-moved-all="انتهى حجز اليوم. أصبح التاريخ {day}." data-dn-only-for="{name}: {when}" data-dn-moved-closed="{name}: لا نستقبل الضيوف يوم الإثنين. أصبح التاريخ {day}." data-dn-moved-offer="{name}: {when}. أصبح التاريخ {day}." data-dn-ended="{name}: {when}. لم تبقَ مواعيد.">
           <div class="dn-field dn-field--restaurant">
-            <label class="dn-field__label" id="dn-r" for="dn-restaurant">المطعم</label>
+            <label class="dn-field__label" id="dn-r" for="dn-restaurant"><span data-dn-r>المطعم</span><span class="dn-field__offer" data-dn-offer hidden></span></label>
             <select class="dn-field__input" id="dn-restaurant" data-dn-restaurant>
               <option value="">اختاروا مطعماً</option>
               <option value="0">فيلمارا</option>
@@ -90,7 +91,7 @@
           </div>
           <div class="dn-field dn-field--date">
             <label class="dn-field__label" for="dn-date">التاريخ</label>
-            <span class="dn-field__shown" data-dn-shown aria-hidden="true">اليوم</span>
+            <span class="dn-field__shown" aria-hidden="true"><span data-dn-shown>اليوم</span><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2.5 4.5h15v13h-15zM2.5 8.5h15M6.5 2v4M13.5 2v4"/></svg></span>
             <input class="dn-field__input" id="dn-date" type="date" data-dn-date>
           </div>
           <div class="dn-field">
@@ -101,20 +102,22 @@
             <label class="dn-field__label" for="dn-guests">الضيوف</label>
             <select class="dn-field__input" id="dn-guests" data-dn-guests><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option value="many">9 أو أكثر</option></select>
           </div>
-          <button class="dn-button dn-booking__go" type="submit">احجزوا طاولة</button>
+          <button class="dn-button dn-booking__go" type="submit" data-dn-send>احجزوا طاولة</button>
           <p class="dn-booking__error" role="alert" id="dn-error" data-dn-error></p>
         </form>
       </div>
     </section>
 
-    <section class="dn-story" aria-labelledby="dn-story-title">
-      <div class="dn-story__photo"><img src="../img/garden-story.webp" srcset="../img/garden-story-m.webp 900w, ../img/garden-story.webp 1500w" sizes="(max-width: 56.24em) 100vw, 58vw" width="1500" height="1400" alt="بوراتا مع طماطم مشوية وريحان" loading="lazy" decoding="async"></div>
+    <section class="dn-story dn-story--wide" aria-labelledby="dn-story-title">
+      <div class="dn-story__photo"><img src="../img/garden-wide.webp" srcset="../img/garden-wide-m.webp 1200w, ../img/garden-wide.webp 2200w" sizes="100vw" width="2200" height="1000" alt="شموع على الطاولات تحت شجرة زيتون" loading="lazy" decoding="async"></div>
       <div class="dn-story__words">
         <h2 class="dn-title" id="dn-story-title">الشجرة كانت هنا أولاً</h2>
+        <div class="dn-story__body">
         <p class="dn-story__text">بنينا التراس حولها. في الأشهر الباردة تكون كل الطاولات في الخارج، ونشعل الفوانيس يدوياً عند الغروب.</p>
         <p class="dn-story__text">زيت زيتون وطماطم وسمك وأعشاب، والبقية صحبة طيبة.</p>
+        </div>
         <dl class="dn-facts">
-          <div class="dn-facts__row"><dt>الموقع</dt><dd><button class="dn-quiet" type="button" data-dn-note="map">الحديقة، 12 شارع النموذج</button></dd></div>
+          <div class="dn-facts__row"><dt>الموقع</dt><dd><button class="dn-quiet" type="button" data-dn-note="map">الحديقة المطلة على البحر، 12 شارع النموذج</button></dd></div>
           <div class="dn-facts__row"><dt>المواعيد</dt><dd>يومياً، من 17:00 إلى 23:30</dd></div>
           <div class="dn-facts__row"><dt>الهاتف</dt><dd><a href="tel:+97140000000" dir="ltr">+971 4 000 0000</a></dd></div>
           <div class="dn-facts__row"><dt>اللباس</dt><dd>مريح، مع شال في يناير</dd></div>
@@ -123,15 +126,23 @@
       </div>
     </section>
 
+    <section class="dn-own dn-own--photo" aria-labelledby="dn-own-title">
+      <div class="dn-own__photo"><img src="../img/garden-g2.webp" srcset="../img/garden-g2-m.webp 900w, ../img/garden-g2.webp 1600w" sizes="100vw" width="1600" height="1067" alt="" loading="lazy" decoding="async"></div>
+      <div class="dn-own__words">
+        <h2 class="dn-title dn-own__title" id="dn-own-title">الغروب أكثر الدقائق انشغالاً</h2>
+        <p class="dn-own__text">أربعون فانوساً وسلّمان وعلبة كبريت. احضروا مبكراً قليلاً وشاهدوا.</p>
+      </div>
+    </section>
+
     <section class="dn-offers" aria-labelledby="dn-offers-title">
       <h2 class="dn-title" id="dn-offers-title">عروض أولميريه</h2>
       <div class="dn-offers__list dn-offers__list--flip">
         <article class="dn-offer">
-          <div class="dn-offer__photo"><img src="../img/garden-a.webp" srcset="../img/garden-a-m.webp 800w, ../img/garden-a.webp 1400w" sizes="(max-width: 47.99em) 100vw, 55vw" width="1400" height="1050" alt="شموع على الطاولات تحت شجرة زيتون" loading="lazy" decoding="async"></div>
+          <div class="dn-offer__photo"><img src="../img/garden-a.webp" srcset="../img/garden-a-m.webp 800w, ../img/garden-a.webp 1400w" sizes="(max-width: 47.99em) 100vw, 55vw" width="1400" height="1050" alt="بوراتا مع طماطم مشوية وريحان" loading="lazy" decoding="async"></div>
           <h3 class="dn-offer__name">عشاء قبل الفوانيس</h3>
           <p class="dn-offer__text">طبقان في آخر ساعة من ضوء النهار.</p>
           <p class="dn-offer__facts"><span><span class="dn-sr">الموعد: </span>يومياً، من 17:00 إلى 18:30</span><span><span class="dn-sr">السعر: </span>000 درهم للضيف</span></p>
-          <a class="dn-offer__book" href="#book" data-dn-book="6" data-dn-time="17:00" data-dn-until="18:30">احجزوا هذا العرض<span class="dn-sr">: عشاء قبل الفوانيس</span></a>
+          <a class="dn-offer__book" href="#book" data-dn-book="6" data-dn-time="17:00" data-dn-until="18:30" data-dn-title="عشاء قبل الفوانيس" data-dn-when="يومياً، من 17:00 إلى 18:30">احجزوا هذا العرض<span class="dn-sr">: عشاء قبل الفوانيس</span></a>
         </article>
         <article class="dn-offer" id="long-table">
           <div class="dn-offer__photo"><img src="../img/garden-b.webp" srcset="../img/garden-b-m.webp 800w, ../img/garden-b.webp 1400w" sizes="(max-width: 47.99em) 100vw, 55vw" width="1400" height="1050" alt="طاولة طويلة في الهواء الطلق مع شموع تحت أضواء معلقة" loading="lazy" decoding="async"></div>
@@ -143,7 +154,17 @@
       </div>
     </section>
 
-    <section class="dn-menus" id="menus" aria-labelledby="dn-menus-title">
+    <section class="dn-dishes" id="menus" aria-labelledby="dn-dishes-title">
+      <h2 class="dn-title" id="dn-dishes-title">أطباقنا المميزة</h2>
+      <dl class="dn-dishes__list">
+        <div class="dn-dish"><dt class="dn-dish__name">بوراتا</dt><dd class="dn-dish__line">تُفتح فوق طماطم لم تدخل الثلاجة.</dd></div>
+        <div class="dn-dish"><dt class="dn-dish__name">سمك الدنيس</dt><dd class="dn-dish__line">كامل ومحشو بأعشاب الموسم.</dd></div>
+        <div class="dn-dish"><dt class="dn-dish__name">باستا يدوية</dt><dd class="dn-dish__line">كوسا وأزهارها وزيت زيتون جيد.</dd></div>
+        <div class="dn-dish"><dt class="dn-dish__name">كعكة زيت الزيتون</dt><dd class="dn-dish__line">بسيطة وطرية وتنفد قبل العاشرة.</dd></div>
+      </dl>
+    </section>
+
+    <section class="dn-menus" aria-labelledby="dn-menus-title">
       <h2 class="dn-sr" id="dn-menus-title">القوائم</h2>
         <a class="dn-menu" href="../files/olmeraie-food-menu-ar.pdf" target="_blank" rel="noopener">
           <img class="dn-menu__photo" src="../img/garden-food.webp" srcset="../img/garden-food-m.webp 700w, ../img/garden-food.webp 1100w" sizes="50vw" width="1100" height="1375" alt="" loading="lazy" decoding="async">
@@ -160,13 +181,12 @@
         <h2 class="dn-title" id="dn-gallery-title">تحت الأغصان</h2>
         <div class="dn-gallery__move" data-dn-move hidden>
           <button class="dn-gallery__button" type="button" data-dn-prev aria-label="الصورة السابقة"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-          <span class="dn-gallery__count" aria-live="polite"><span data-dn-count>1</span> من 3</span>
+          <span class="dn-gallery__count" aria-live="polite"><span data-dn-count>1</span> من 2</span>
           <button class="dn-gallery__button" type="button" data-dn-next aria-label="الصورة التالية"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
         </div>
       </div>
       <ul class="dn-gallery__track" tabindex="0" aria-labelledby="dn-gallery-title" data-dn-track>
         <li class="dn-gallery__item"><img src="../img/garden-g1.webp" srcset="../img/garden-g1-m.webp 900w, ../img/garden-g1.webp 1600w" sizes="(max-width: 47.99em) 84vw, 58vw" width="1600" height="1067" alt="زيتون أخضر على غصن" loading="lazy" decoding="async"></li>
-        <li class="dn-gallery__item"><img src="../img/garden-g2.webp" srcset="../img/garden-g2-m.webp 900w, ../img/garden-g2.webp 1600w" sizes="(max-width: 47.99em) 84vw, 58vw" width="1600" height="1067" alt="فوانيس مضيئة على طول جدار في الليل" loading="lazy" decoding="async"></li>
         <li class="dn-gallery__item"><img src="../img/garden-g3.webp" srcset="../img/garden-g3-m.webp 900w, ../img/garden-g3.webp 1600w" sizes="(max-width: 47.99em) 84vw, 58vw" width="1600" height="1067" alt="ليمونة وظلال أوراق على طاولة حديقة بيضاء" loading="lazy" decoding="async"></li>
       </ul>
     </section>
@@ -175,7 +195,7 @@
   <footer class="dn-foot">
     <div class="dn-foot__top">
       <p class="dn-foot__line">نلتقي على المائدة</p>
-      <a class="dn-button" href="#book" data-dn-open>احجزوا طاولة</a>
+      <a class="dn-button dn-foot__book" href="#book" data-dn-open>احجزوا طاولة</a>
     </div>
     <div class="dn-foot__cols">
       <nav class="dn-foot__outlets" aria-labelledby="dn-foot-r">
@@ -198,7 +218,7 @@
     <a class="dn-tabs__link" href="index.html" aria-current="true" data-dn-keep>المطاعم</a>
     <a class="dn-tabs__link" href="offers.html" data-dn-keep>العروض</a>
     <a class="dn-tabs__link" href="contact.html" data-dn-keep>اتصلوا بنا</a>
-    <a class="dn-button dn-tabs__book" href="#book" data-dn-open>احجزوا طاولة</a>
+    <a class="dn-button dn-tabs__book" href="#book" data-dn-open="keep" data-dn-send>احجزوا طاولة</a>
   </nav>
 
   <dialog class="dn-panel" aria-labelledby="dn-panel-title" data-dn-panel>
@@ -208,6 +228,6 @@
     </div>
   </dialog>
   <p class="dn-toast" role="status" data-dn-toast data-book="هذه معاينة. يُضاف رابط الحجز بعد تحديد منصة الحجز." data-map="هذه معاينة. سيفتح العنوان الحقيقي الخريطة." data-link="هذه معاينة. ستُربط صفحتكم هنا."></p>
-  <script type="application/json" id="dn-data">{"fixed":6,"hold":true,"list":[{"id":"sea","name":"فيلمارا","food":"مأكولات بحرية","line":"طاولات على ضوء الشموع، على بُعد خطوات من البحر.","time":"من 18:00 إلى 00:00","hours":"من 18:00 إلى 00:00","open":"18:00","close":"00:00","off":[],"logo":"","slug":"velmara","url":"velmara.html","logoWidth":0},{"id":"grand","name":"ميزون أورلين","food":"مطبخ فرنسي","line":"مفارش بيضاء وشمعدانات فضية وعشاء على مهل.","time":"من 19:00 إلى 23:30","hours":"من 19:00 إلى 23:30","open":"19:00","close":"23:30","off":[],"logo":"","slug":"maison-orlenne","url":"maison-orlenne.html","logoWidth":0},{"id":"gold","name":"إيلفارن","food":"مطبخ أوروبي حديث","line":"سبعة أطباق في قاعة صغيرة تزيّنها لمسات الذهب.","time":"من 19:00 إلى 23:00","hours":"الثلاثاء إلى الأحد، من 19:00 إلى 23:00","open":"19:00","close":"23:00","off":[1],"logo":"","slug":"ilvarne","url":"ilvarne.html","logoWidth":0},{"id":"counter","name":"تسوكيهاني","food":"مطبخ ياباني","line":"عشرة مقاعد أمام الشيف مباشرة.","time":"من 18:30 إلى 23:30","hours":"الثلاثاء إلى الأحد، من 18:30 إلى 23:30","open":"18:30","close":"23:30","off":[1],"logo":"","slug":"tsukihane","url":"tsukihane.html","logoWidth":0},{"id":"fire","name":"سيندرهول","food":"مشاوي على الحطب","line":"لحوم فاخرة على جمر البلوط، تُقطَّع أمامكم.","time":"من 18:00 إلى 00:00","hours":"من 18:00 إلى 00:00","open":"18:00","close":"00:00","off":[],"logo":"","slug":"cinderhall","url":"cinderhall.html","logoWidth":0},{"id":"levant","name":"دار لولوان","food":"مطبخ شامي","line":"مشاوي على الفحم وخبز ساخن ومائدة للمشاركة.","time":"من 12:30 إلى 00:00","hours":"من 12:30 إلى 00:00","open":"12:30","close":"00:00","off":[],"logo":"","slug":"dar-loulwan","url":"dar-loulwan.html","logoWidth":0},{"id":"garden","name":"أولميريه","food":"مطبخ متوسطي","line":"عشاء تحت الشجرة العتيقة بين أضواء الفوانيس.","time":"من 17:00 إلى 23:30","hours":"من 17:00 إلى 23:30","open":"17:00","close":"23:30","off":[],"logo":"","slug":"olmeraie","url":"olmeraie.html","logoWidth":0},{"id":"brasserie","name":"براسري تيسييه","food":"مطعم طوال اليوم","line":"ضوء الصباح وغداء طويل وعشاء هادئ.","time":"من 07:00 إلى 23:00","hours":"من 07:00 إلى 23:00","open":"07:00","close":"23:00","off":[],"logo":"","slug":"brasserie-tessier","url":"brasserie-tessier.html","logoWidth":0},{"id":"lounge","name":"قاعة هالدن","food":"لاونج وأطباق خفيفة","line":"جلسات جلدية ودفء المدفأة وساعة أخرى معاً.","time":"من 17:00 إلى 01:00","hours":"من 17:00 إلى 01:00","open":"17:00","close":"01:00","off":[],"logo":"","slug":"the-halden-room","url":"the-halden-room.html","logoWidth":0}],"all":{"h":"عشاء على ضفاف الماء","s":"تسعة مطاعم على واجهة دبي البحرية"},"today":"اليوم","choose":"اختاروا مطعماً","any":"أي وقت","img":"../img/"}</script>
+  <script type="application/json" id="dn-data">{"fixed":6,"hold":true,"list":[{"id":"sea","name":"فيلمارا","food":"مأكولات بحرية","line":"طاولات على ضوء الشموع، على بُعد خطوات من البحر.","time":"من 18:00 إلى 00:00","hours":"من 18:00 إلى 00:00","open":"18:00","close":"00:00","off":[],"logo":"velmara-ar.svg","slug":"velmara","url":"velmara.html","tags":["water","dinner","late"],"logoWidth":"188"},{"id":"grand","name":"ميزون أورلين","food":"مطبخ فرنسي","line":"مفارش بيضاء وشمعدانات فضية وعشاء على مهل.","time":"من 19:00 إلى 23:30","hours":"من 19:00 إلى 23:30","open":"19:00","close":"23:30","off":[],"logo":"maison-orlenne-ar.svg","slug":"maison-orlenne","url":"maison-orlenne.html","tags":["dinner"],"logoWidth":"132"},{"id":"gold","name":"إيلفارن","food":"مطبخ أوروبي حديث","line":"سبعة أطباق في قاعة صغيرة تزيّنها لمسات الذهب.","time":"من 19:00 إلى 23:00","hours":"الثلاثاء إلى الأحد، من 19:00 إلى 23:00","open":"19:00","close":"23:00","off":[1],"logo":"ilvarne-ar.svg","slug":"ilvarne","url":"ilvarne.html","tags":["dinner"],"logoWidth":"207"},{"id":"counter","name":"تسوكيهاني","food":"مطبخ ياباني","line":"عشرة مقاعد أمام الشيف مباشرة.","time":"من 18:30 إلى 23:30","hours":"الثلاثاء إلى الأحد، من 18:30 إلى 23:30","open":"18:30","close":"23:30","off":[1],"logo":"tsukihane-ar.svg","slug":"tsukihane","url":"tsukihane.html","tags":["dinner"],"logoWidth":"382"},{"id":"fire","name":"سيندرهول","food":"مشاوي على الحطب","line":"لحوم فاخرة على جمر البلوط، تُقطَّع أمامكم.","time":"من 18:00 إلى 00:00","hours":"من 18:00 إلى 00:00","open":"18:00","close":"00:00","off":[],"logo":"cinderhall-ar.svg","slug":"cinderhall","url":"cinderhall.html","tags":["water","dinner","late"],"logoWidth":"320"},{"id":"levant","name":"دار لولوان","food":"مطبخ شامي","line":"مشاوي على الفحم وخبز ساخن ومائدة للمشاركة.","time":"من 12:30 إلى 00:00","hours":"من 12:30 إلى 00:00","open":"12:30","close":"00:00","off":[],"logo":"dar-loulwan-ar.svg","slug":"dar-loulwan","url":"dar-loulwan.html","tags":["lunch","dinner","late"],"logoWidth":"335"},{"id":"garden","name":"أولميريه","food":"مطبخ متوسطي","line":"عشاء تحت الشجرة العتيقة بين أضواء الفوانيس.","time":"من 17:00 إلى 23:30","hours":"من 17:00 إلى 23:30","open":"17:00","close":"23:30","off":[],"logo":"olmeraie-ar.svg","slug":"olmeraie","url":"olmeraie.html","tags":["water","dinner"],"logoWidth":"283"},{"id":"brasserie","name":"براسري تيسييه","food":"مطعم طوال اليوم","line":"ضوء الصباح وغداء طويل وعشاء هادئ.","time":"من 07:00 إلى 23:00","hours":"من 07:00 إلى 23:00","open":"07:00","close":"23:00","off":[],"logo":"brasserie-tessier-ar.svg","slug":"brasserie-tessier","url":"brasserie-tessier.html","tags":["lunch","dinner"],"logoWidth":"187"},{"id":"lounge","name":"قاعة هالدن","food":"لاونج وأطباق خفيفة","line":"جلسات جلدية ودفء المدفأة وساعة أخرى معاً.","time":"من 17:00 إلى 01:00","hours":"من 17:00 إلى 01:00","open":"17:00","close":"01:00","off":[],"logo":"the-halden-room-ar.svg","slug":"the-halden-room","url":"the-halden-room.html","tags":["late"],"logoWidth":"152"}],"all":{"h":"مائدتكم أمام البحر","s":"تسعة مطاعم على واجهة دبي البحرية"},"today":"اليوم","choose":"اختاروا مطعماً","any":"أي وقت","img":"../img/","book":"احجزوا طاولة","bookOffer":"احجزوا هذا العرض"}</script>
 </body>
 </html>
